@@ -1,18 +1,11 @@
 import './_seguro.mjs';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { sendEmail, escapeHtml, brandHeader, EMAIL_FONT, EMAIL_HEAD } from './_pagos.mjs';
 import { questions } from '../projects/zachi/questions.mjs';
 
 const attempts = new Map();
 const json = (status, body) => Response.json(body, {status,headers:{'Cache-Control':'no-store'}});
 const clean = (v,n) => typeof v==='string' ? v.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').trim().slice(0,n) : '';
-function access(request,env){
-  const expected=env.ZACHI_ACCESS_TOKEN?.trim();
-  if(!expected) return false;
-  const supplied=(request.headers.get('authorization')||'').replace(/^Bearer /,'');
-  const a=createHash('sha256').update(supplied).digest(),b=createHash('sha256').update(expected).digest();
-  return timingSafeEqual(a,b);
-}
 async function readBody(request){
   const reader=request.body?.getReader();if(!reader)throw new Error('empty');
   const chunks=[];let size=0;
@@ -38,14 +31,11 @@ export async function handleZachi(request,{env=process.env,fetcher=fetch,ip='unk
   if(request.method!=='POST')return json(405,{error:'method'});
   if(request.headers.get('origin')!==new URL(request.url).origin)return json(403,{error:'origin'});
   if(!request.headers.get('content-type')?.includes('application/json'))return json(415,{error:'format'});
-  if(!env.ZACHI_ACCESS_TOKEN?.trim())return json(503,{error:'unavailable'});
   for(const [k,v] of attempts)if(v.until<=now)attempts.delete(k);
   if(attempts.size>10000)attempts.clear();
   const limit=attempts.get(ip)||{count:0,until:now+600000};
-  attempts.set(ip,limit);if(++limit.count>30)return json(429,{error:'rate'});
-  if(!access(request,env))return json(401,{error:'access'});
+  attempts.set(ip,limit);if(++limit.count>10)return json(429,{error:'rate'});
   let input;try{input=await readBody(request)}catch(e){return json(e.message==='size'?413:400,{error:'invalid'});}
-  if(input?.action==='verify')return json(200,{ok:true});
   if(input?.action!=='submit')return json(400,{error:'invalid'});
   const data=validate(input);if(!data)return json(400,{error:'invalid'});
   if(!env.RESEND_API_KEY?.trim()||!env.BRIEF_EMAIL_FROM?.trim()||!env.ZACHI_EMAIL_TO?.trim())return json(503,{error:'email_unavailable'});
