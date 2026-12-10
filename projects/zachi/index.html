@@ -31,7 +31,7 @@
 <section class="success" id="success" hidden><span class="mono">Envío confirmado</span><h2>Gracias por sus respuestas.</h2><p>Ya tenemos la información necesaria para revisar el alcance y preparar la propuesta.</p><p class="subtle" id="receipt"></p></section>
 </main><footer class="footer mono"><span>© 2026 Navas Visual</span><span>Diseño visual digital</span></footer></div>
 <script type="module">
-import {questions} from './questions.mjs';
+import {questions} from '/projects/zachi/questions.mjs';
 const $=id=>document.getElementById(id);
 const key='nv-zachi-v1-draft';
 let token='', step=0, answers=questions.map(()=>({choice:'',note:''})), editing=false;
