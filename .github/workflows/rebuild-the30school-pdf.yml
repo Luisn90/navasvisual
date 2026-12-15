@@ -1,0 +1,42 @@
+name: Reconstruir manual PDF The 30 School
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unir y verificar PDF original
+        run: |
+          cd the30school-resources
+          python3 - <<'PY'
+          import pathlib, hashlib, json
+          root = pathlib.Path('.')
+          name = 'The 30 School - Manual de marca.pdf'
+          parts = [root / 'manual-the30school.part01', root / 'manual-the30school.part02']
+          data = b''.join(p.read_bytes() for p in parts)
+          expected = '28cfa9f26eae34c1b63d6cec4f35368397407f821d9935c2465dba1afbdebcd1'
+          if hashlib.sha256(data).hexdigest() != expected or not data.startswith(b'%PDF-'):
+              raise ValueError('Las partes no coinciden con el PDF original')
+          catalog = root / 'catalog.json'
+          m = json.loads(catalog.read_text(encoding='utf-8'))
+          if m.get('version') != 1 or m.get('files') != 52:
+              raise ValueError('Catálogo inesperado')
+          (root / name).write_bytes(data)
+          m['manual'] = name
+          catalog.write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print('PDF original verificado:', len(data), 'bytes')
+          PY
+      - name: Publicar PDF y actualizar catálogo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "the30school-resources/The 30 School - Manual de marca.pdf" the30school-resources/catalog.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Publish verified original brand manual PDF"
+            git push origin HEAD
+          fi
