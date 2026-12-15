@@ -278,6 +278,8 @@ html:has(#viewer[open]){overflow:hidden}
 @media(max-width:800px){.brand-cards{display:block;min-height:0;padding:48px 24px}.cards-heading h2{font-size:18px}.cards-heading>span{position:static;display:block;margin-top:12px}.business-cards-grid{grid-template-columns:1fr;width:min(100%,570px);gap:24px;margin:36px auto 0}}
 @media(prefers-reduced-motion:reduce){.business-card{transition:none}.business-card:hover{transform:none}}
 
+section.brand-card-mockup + section.brand-card-mockup{margin-top:-1px;border:0}
+section.brand-card-mockup>img{border:0;outline:0}
 /* Full-bleed institutional card mockup */
 section.brand-card-mockup{position:relative;display:block;padding:0;margin:0;background:#151515;min-height:100vh;min-height:100svh;height:100svh;overflow:hidden}
 .brand-card-mockup>img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;border-radius:0}
