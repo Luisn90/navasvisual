@@ -34,7 +34,7 @@ function useProjects(fallbackItems) {
         if (!sb) throw new Error('Supabase client not available');
         const { data, error } = await sb
           .from('projects')
-          .select('client,title,year,category,image_url,description,gallery,featured')
+          .select('*')
           .eq('published', true)
           .order('order_index', { ascending: true });
         if (error) throw error;
