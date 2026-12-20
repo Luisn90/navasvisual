@@ -901,11 +901,12 @@ function ProjectModal({ project, lang, onClose, requestHref }) {
   }, [images.length]);
 
   if (!project) return null;
+  const isWeb = /^(web|diseño web|web design|wordpress|framer)$/i.test((project.tag || '').trim());
 
   return (
     <div
       onClick={requestClose}
-      className={`nv-modal-overlay ${closing ? 'nv-modal-overlay--out' : 'nv-modal-overlay--in'}`}
+      className={`nv-modal-overlay ${isWeb ? 'nv-modal-overlay--web ' : ''}${closing ? 'nv-modal-overlay--out' : 'nv-modal-overlay--in'}`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -926,23 +927,25 @@ function ProjectModal({ project, lang, onClose, requestHref }) {
         </button>
 
         <div className="nv-modal-layout">
-          <div className="nv-modal-media" style={{ position: 'relative', background: 'var(--bg-line)', overflow: 'hidden' }}>
-            {images.map((src, i) => (
-              <img
-                key={src + i}
-                src={src}
-                alt={`${project.project} ${i + 1}`}
-                style={{
-                  position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover',
-                  opacity: i === slide ? 1 : 0,
-                  transition: 'opacity 0.4s var(--easing)',
-                  pointerEvents: i === slide ? 'auto' : 'none',
-                }}
-              />
-            ))}
+          <div className="nv-modal-media" style={{ position: 'relative', background: isWeb ? 'var(--bg-soft)' : 'var(--bg-line)', overflow: 'hidden' }}>
+            <div className="nv-modal-slides">
+              {images.map((src, i) => (
+                <img
+                  key={src + i}
+                  src={src}
+                  alt={`${project.project} ${i + 1}`}
+                  style={{
+                    position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: isWeb ? 'contain' : 'cover',
+                    opacity: i === slide ? 1 : 0,
+                    transition: 'opacity 0.4s var(--easing)',
+                    pointerEvents: i === slide ? 'auto' : 'none',
+                  }}
+                />
+              ))}
+            </div>
 
             {images.length > 1 && (
-              <React.Fragment>
+              <div className="nv-modal-controls">
                 <button
                   onClick={(e) => { e.stopPropagation(); prevSlide(); }}
                   aria-label={lang === 'es' ? 'Anterior' : 'Previous'}
@@ -970,7 +973,7 @@ function ProjectModal({ project, lang, onClose, requestHref }) {
                     />
                   ))}
                 </div>
-              </React.Fragment>
+              </div>
             )}
           </div>
 
