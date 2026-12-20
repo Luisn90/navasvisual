@@ -143,9 +143,6 @@ img { display: block; max-width: 100%; }
 .nv-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.18); }
 .nv-btn--ghost { background: transparent; color: var(--fg); border-color: var(--bg-line); }
 .nv-btn--ghost:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.nv-btn__arrow { transition: transform 0.5s var(--easing); }
-.nv-btn:hover .nv-btn__arrow { transform: translateX(4px) translateY(-4px); }
-.visit { align-self: flex-start; }
 .pager { margin-top: auto; display: flex; align-items: center; gap: 10px; }
 .pager .nv-btn { width: 44px; padding: 0; }
 .pager .nv-btn[disabled] { opacity: 0.35; cursor: default; pointer-events: none; }
@@ -210,7 +207,6 @@ img { display: block; max-width: 100%; }
     <h2 id="vtitle"></h2>
     <p class="meta" id="vmeta"></p>
     <p class="desc" id="vdesc"></p>
-    <a class="nv-btn nv-btn--ghost visit" id="vvisit" href="#" target="_blank" rel="noopener" hidden><span data-i="visit">Ver sitio publicado</span><span class="nv-btn__arrow">↗</span></a>
     <div class="pager">
       <button class="nv-btn nv-btn--ghost" id="prev" type="button" aria-label="Imagen anterior">←</button>
       <span class="count" id="count"></span>
@@ -224,18 +220,18 @@ img { display: block; max-width: 100%; }
 (function () {
   var B = 'https://kzbhybcyjjqupojuakuw.supabase.co/storage/v1/object/public/projects/';
   var DATA = [
-    { t: 'Growth Editors Academy', c: 'Web', cl: 'Growth Editors Academy', y: '2026', u: 'https://growtheditorsacademy.com/', d: 'Landing page de conversión para una academia online de edición de video. Diseño y desarrollo en WordPress/Elementor, con foco en VSL, captura de leads y storytelling de marca.', i: ['p-1781822891201-1781822891201.jpg', 'f46b7241-b42e-4874-b971-684cca21eb9f-1781824237027-g0.jpg'] },
-    { t: 'Web Sanz Stones and Cabinets', c: 'Web', cl: 'Sanz Stones and Cabinets', y: '2025', u: 'https://www.sanzstonesandcabinets.com/', d: 'Diseño UI/UX para la marca de fabricación de encimeras y gabinetes Sanz Stone Granite & Cabinet (Tampa Bay, FL). Diseñado en Figma, con foco en mostrar materiales y acabados de forma clara y bilingüe (EN/ES).', i: ['p-1781831286777-1781831286777.jpg', 'p-1781831286777-1781831319527-g0.jpg', 'p-1781831286777-1781831339250-g1.jpg', 'p-1781831286777-1781831364751-g2.jpg'] },
-    { t: "Women's Care", c: 'Web', cl: "Women's Care", y: '2026', u: 'https://womencaregfm.com/', d: 'Diseño y desarrollo de sitio web para una clínica de salud femenina (ginecología, fertilidad, menopausia) en Florida. Diseño cálido y accesible, con foco en claridad informativa y conversión a citas.', i: ['p-1781832982373-1781832982373.jpg', 'p-1781832982373-1781833003490-g0.jpg', 'p-1781832982373-1781833018939-g1.jpg', 'p-1781832982373-1781833030979-g2.jpg', 'p-1781832982373-1781833052272-g3.jpg'] },
-    { t: 'Droots Landing', c: 'Web', cl: 'Droots', y: '2025', u: 'https://droots.io/landing-3/', d: 'Landing page de conversión para Droots, curso de ciberseguridad familiar. Diseño y desarrollo enfocados en claridad, urgencia y confianza para un público de padres sin conocimientos técnicos.', i: ['p-1781922820524-1781922820524.jpg', 'p-1781922820524-1781922823796-g0.jpg', 'p-1781922820524-1781922824952-g1.jpg', 'p-1781922820524-1781922827339-g2.jpg', 'p-1781922820524-1781922829382-g3.jpg', 'p-1781922820524-1781922832035-g4.jpg'] },
-    { t: 'Logo Sabor a Cielo', c: 'Branding', cl: 'Sabor a Cielo', y: '2026', u: '', d: 'Diseño de logotipo para marca de quesos artesanales', i: ['9354458d-a94c-4dee-aa28-7a473edbd6c6-1793736111677.jpg', '9354458d-a94c-4dee-aa28-7a473edbd6c6-1793595169124-g1.jpg', '9354458d-a94c-4dee-aa28-7a473edbd6c6-1793595170288-g2.jpg', '9354458d-a94c-4dee-aa28-7a473edbd6c6-1793736112890-g0.jpg'] },
-    { t: 'Logo Land Zero', c: 'Branding', cl: '', y: '', u: '', d: 'Marca para tienda de artículos gammer.', i: ['71109356-4150-4316-b92c-9a583510c529-1793736168848.jpg', 'p-1793598249543-1793598251794-g1.jpg', 'p-1793598249543-1793598252797-g2.jpg', '71109356-4150-4316-b92c-9a583510c529-1793736170181-g0.jpg'] },
-    { t: 'Petnder', c: 'Branding', cl: '', y: '', u: '', d: '', i: ['p-1793735280116-1793735280116.jpg', '275df6d8-637f-475a-8d07-6d4239a3675f-1793767622634-g0.jpg', '275df6d8-637f-475a-8d07-6d4239a3675f-1793767623617-g1.jpg', '275df6d8-637f-475a-8d07-6d4239a3675f-1793767624865-g2.jpg'] },
-    { t: 'Bards of the world', c: 'Branding', cl: '', y: '', u: '', d: '', i: ['p-1793768590212-1793768590212.jpg', 'p-1793768590212-1793768591490-g0.jpg', 'p-1793768590212-1793768592375-g1.jpg', 'p-1793768590212-1793768593442-g2.jpg'] },
-    { t: 'W Transport', c: 'Branding', cl: '', y: '', u: '', d: '', i: ['p-1793769151171-1793769151171.jpg', 'p-1793769151171-1793769153322-g0.jpg', 'p-1793769151171-1793769154536-g1.jpg', 'p-1793769151171-1793769155554-g2.jpg'] },
-    { t: 'Miramar Event Center', c: 'Branding', cl: '', y: '', u: '', d: '', i: ['p-1793769600100-1793769600100.jpg', 'p-1793769600100-1793769601018-g0.jpg', 'p-1793769600100-1793769601866-g1.jpg', 'p-1793769600100-1793769602741-g2.jpg'] },
-    { t: 'W transport', c: 'Branding', cl: '', y: '', u: '', d: '', i: ['a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769859025.jpg', 'a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769860336-g0.jpg', 'a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769861481-g1.jpg', 'a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769862599-g2.jpg'] },
-    { t: 'Catalogo Bonpland', c: 'Editorial', cl: '', y: '', u: '', d: '', i: ['085ce6be-b9d0-495e-85ad-ab584328173e-1793857207084.jpg', '085ce6be-b9d0-495e-85ad-ab584328173e-1793857208094-g0.jpg', '085ce6be-b9d0-495e-85ad-ab584328173e-1793857209280-g1.jpg', '085ce6be-b9d0-495e-85ad-ab584328173e-1793857210138-g2.jpg'] }
+    { t: 'Growth Editors Academy', c: 'Web', cl: 'Growth Editors Academy', y: '2026', d: 'Landing page de conversión para una academia online de edición de video. Diseño y desarrollo en WordPress/Elementor, con foco en VSL, captura de leads y storytelling de marca.', i: ['p-1781822891201-1781822891201.jpg', 'f46b7241-b42e-4874-b971-684cca21eb9f-1781824237027-g0.jpg'] },
+    { t: 'Web Sanz Stones and Cabinets', c: 'Web', cl: 'Sanz Stones and Cabinets', y: '2025', d: 'Diseño UI/UX para la marca de fabricación de encimeras y gabinetes Sanz Stone Granite & Cabinet (Tampa Bay, FL). Diseñado en Figma, con foco en mostrar materiales y acabados de forma clara y bilingüe (EN/ES).', i: ['p-1781831286777-1781831286777.jpg', 'p-1781831286777-1781831319527-g0.jpg', 'p-1781831286777-1781831339250-g1.jpg', 'p-1781831286777-1781831364751-g2.jpg'] },
+    { t: "Women's Care", c: 'Web', cl: "Women's Care", y: '2026', d: 'Diseño y desarrollo de sitio web para una clínica de salud femenina (ginecología, fertilidad, menopausia) en Florida. Diseño cálido y accesible, con foco en claridad informativa y conversión a citas.', i: ['p-1781832982373-1781832982373.jpg', 'p-1781832982373-1781833003490-g0.jpg', 'p-1781832982373-1781833018939-g1.jpg', 'p-1781832982373-1781833030979-g2.jpg', 'p-1781832982373-1781833052272-g3.jpg'] },
+    { t: 'Droots Landing', c: 'Web', cl: 'Droots', y: '2025', d: 'Landing page de conversión para Droots, curso de ciberseguridad familiar. Diseño y desarrollo enfocados en claridad, urgencia y confianza para un público de padres sin conocimientos técnicos.', i: ['p-1781922820524-1781922820524.jpg', 'p-1781922820524-1781922823796-g0.jpg', 'p-1781922820524-1781922824952-g1.jpg', 'p-1781922820524-1781922827339-g2.jpg', 'p-1781922820524-1781922829382-g3.jpg', 'p-1781922820524-1781922832035-g4.jpg'] },
+    { t: 'Logo Sabor a Cielo', c: 'Branding', cl: 'Sabor a Cielo', y: '2026', d: 'Diseño de logotipo para marca de quesos artesanales', i: ['9354458d-a94c-4dee-aa28-7a473edbd6c6-1793736111677.jpg', '9354458d-a94c-4dee-aa28-7a473edbd6c6-1793595169124-g1.jpg', '9354458d-a94c-4dee-aa28-7a473edbd6c6-1793595170288-g2.jpg', '9354458d-a94c-4dee-aa28-7a473edbd6c6-1793736112890-g0.jpg'] },
+    { t: 'Logo Land Zero', c: 'Branding', cl: '', y: '', d: 'Marca para tienda de artículos gammer.', i: ['71109356-4150-4316-b92c-9a583510c529-1793736168848.jpg', 'p-1793598249543-1793598251794-g1.jpg', 'p-1793598249543-1793598252797-g2.jpg', '71109356-4150-4316-b92c-9a583510c529-1793736170181-g0.jpg'] },
+    { t: 'Petnder', c: 'Branding', cl: '', y: '', d: '', i: ['p-1793735280116-1793735280116.jpg', '275df6d8-637f-475a-8d07-6d4239a3675f-1793767622634-g0.jpg', '275df6d8-637f-475a-8d07-6d4239a3675f-1793767623617-g1.jpg', '275df6d8-637f-475a-8d07-6d4239a3675f-1793767624865-g2.jpg'] },
+    { t: 'Bards of the world', c: 'Branding', cl: '', y: '', d: '', i: ['p-1793768590212-1793768590212.jpg', 'p-1793768590212-1793768591490-g0.jpg', 'p-1793768590212-1793768592375-g1.jpg', 'p-1793768590212-1793768593442-g2.jpg'] },
+    { t: 'W Transport', c: 'Branding', cl: '', y: '', d: '', i: ['p-1793769151171-1793769151171.jpg', 'p-1793769151171-1793769153322-g0.jpg', 'p-1793769151171-1793769154536-g1.jpg', 'p-1793769151171-1793769155554-g2.jpg'] },
+    { t: 'Miramar Event Center', c: 'Branding', cl: '', y: '', d: '', i: ['p-1793769600100-1793769600100.jpg', 'p-1793769600100-1793769601018-g0.jpg', 'p-1793769600100-1793769601866-g1.jpg', 'p-1793769600100-1793769602741-g2.jpg'] },
+    { t: 'W transport', c: 'Branding', cl: '', y: '', d: '', i: ['a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769859025.jpg', 'a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769860336-g0.jpg', 'a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769861481-g1.jpg', 'a15a62b2-79c1-4b56-8bb6-e45a36fa7d18-1793769862599-g2.jpg'] },
+    { t: 'Catalogo Bonpland', c: 'Editorial', cl: '', y: '', d: '', i: ['085ce6be-b9d0-495e-85ad-ab584328173e-1793857207084.jpg', '085ce6be-b9d0-495e-85ad-ab584328173e-1793857208094-g0.jpg', '085ce6be-b9d0-495e-85ad-ab584328173e-1793857209280-g1.jpg', '085ce6be-b9d0-495e-85ad-ab584328173e-1793857210138-g2.jpg'] }
   ];
 
   var COLS = 7, ROT_X = 38, ROT_Z = -22;
@@ -356,8 +352,6 @@ img { display: block; max-width: 100%; }
     var meta = [p.cl, p.y].filter(Boolean).join(' · ');
     $('vmeta').textContent = meta; $('vmeta').hidden = !meta;
     $('vdesc').textContent = p.d; $('vdesc').hidden = !p.d;
-    var v = $('vvisit');
-    if (p.u) { v.href = p.u; v.hidden = false; } else { v.hidden = true; }
     $('count').textContent = (idx + 1) + ' / ' + group.length;
     $('prev').disabled = idx === 0;
     $('next').disabled = idx === group.length - 1;

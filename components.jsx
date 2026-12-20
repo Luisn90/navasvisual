@@ -34,7 +34,7 @@ function useProjects(fallbackItems) {
         if (!sb) throw new Error('Supabase client not available');
         const { data, error } = await sb
           .from('projects')
-          .select('*')
+          .select('client,title,year,category,image_url,description,gallery,featured')
           .eq('published', true)
           .order('order_index', { ascending: true });
         if (error) throw error;
@@ -47,7 +47,6 @@ function useProjects(fallbackItems) {
               tag: p.category,
               image: p.image_url || null,
               description: p.description || '',
-              url: p.project_url || '',
               gallery: Array.isArray(p.gallery) ? p.gallery : [],
               featured: !!p.featured,
             })));
@@ -1021,17 +1020,6 @@ function ProjectModal({ project, lang, onClose, requestHref }) {
               >
                 {lang === 'es' ? 'Correo' : 'Email'}
               </a>
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nv-btn nv-btn--primary"
-                >
-                  {lang === 'es' ? 'Visitar sitio' : 'Visit site'}
-                  <span className="nv-btn__arrow">↗</span>
-                </a>
-              )}
             </div>
           </div>
         </div>
