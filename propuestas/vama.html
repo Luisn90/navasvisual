@@ -7,15 +7,97 @@
 @media(max-width:600px){.nav{top:9px;margin-top:9px;padding:12px 13px;width:calc(100% - 20px);gap:8px}.brand-text{font-size:17px}.brand small{font-size:7px}.mark{width:26px;height:26px}.navlinks{display:none}.pill{padding:9px 13px;font-size:12px}.wrap{width:calc(100% - 36px)}.hero{padding:64px 0 42px;min-height:0}.hero .wrap{grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(3.5rem,13vw,5rem);margin-bottom:18px}.hero p{font-size:17px}.hero-aside{padding-top:14px}.hero-aside strong{font-size:16px}.hero-aside span{margin-bottom:5px}.section{padding:49px 0}.heading{display:block;margin-bottom:23px}.heading h2{font-size:2.65rem}.heading p:not(.label){margin-top:16px;font-size:16px}.label{margin-bottom:13px}.need{grid-template-columns:1fr;gap:10px}.need article{min-height:auto}.scope-row{grid-template-columns:1fr auto;gap:12px;padding:20px 0}.scope-row p{grid-column:1/-1;grid-row:2}.scope-row strong{grid-column:2;grid-row:1;font-size:14px}.scope-row h3{font-size:21px}.detail-body,.details summary{padding-left:15px;padding-right:15px}.logos{grid-template-columns:1fr}.timeline{gap:9px}.step{padding:16px;min-height:160px}.step h3{font-size:18px}.step p{font-size:14px}.concept-grid{grid-template-columns:1fr}.investment{margin:0 10px 10px;padding:42px 0;border-radius:22px}.investment .wrap{width:calc(100% - 30px)}.budget{grid-template-columns:1fr;gap:20px}.amount{font-size:4.9rem}.payment{grid-template-columns:1fr}.payment article{padding:18px}.footer{padding:20px 0}.footer .wrap{flex-direction:column;gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.motion .reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 @media print{.nav{display:none}.wrap,.investment .wrap{width:100%}.hero{min-height:auto;padding:20px 0}.hero h1{font-size:50px}.section,.investment{padding:24px 0;margin:0;border-radius:0;background:white;color:black}.investment .label,.investment .note,.price-row,.payment p{color:#555}.price-row strong{color:black}.payment article{background:#fff;border-color:#ccc}.need article,.step,.scope-row,.payment article{break-inside:avoid}.heading h2{font-size:30px}.amount{font-size:50px}.motion .reveal{opacity:1;transform:none}.footer .wrap{display:block}}
+
+@media screen and (max-width:815px){.navlinks{display:none}}
+.av-bar{display:flex;justify-content:center;gap:4px;margin:0 auto 24px}
+.av-bar button,#av-light button{background:transparent;color:var(--ink);border:0;border-radius:40px;font-size:14px;padding:12px 20px;transition:background .25s,color .25s}
+.av-bar button:hover{background:#eae8e5}
+.av-bar button[aria-pressed=true]{color:white;background:var(--ink)}
+#sides,.av-pair h3{display:none}
+.av-pair:not([hidden]){display:grid}
+.av-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;max-width:630px;margin:auto}
+.av-pair:last-child{max-width:none}
+.av-pair figure{margin:0}
+.av-pair figcaption,.av-pair p{text-align:center;color:var(--muted);font-size:15px;margin:0 0 14px}
+.av-pair p,.av-pair h3{grid-column:1/-1;margin:0 auto;max-width:560px;text-align:center}
+.av-shot{display:block;position:relative;overflow:hidden;width:100%;padding:0;border:0;border-radius:14px;box-shadow:0 10px 28px #0001;cursor:zoom-in}
+.av-shot img{position:absolute;max-width:none;height:auto}
+button.av-shot:after{content:'↗';position:absolute;bottom:10px;right:10px;border-radius:50%;background:#fffE;color:#111;width:32px;line-height:32px}
+#av-light{background:none;color:white;border:0;padding:0;max-width:94vw;max-height:96dvh}
+#av-light::backdrop{background:#101010df;backdrop-filter:blur(10px)}
+#av-light form{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:8px}
+#av-light button{color:white;font-size:28px;padding:0;width:44px;height:44px}
+#av-light .av-shot{cursor:auto}
+html:has(#av-light[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.av-pair:not([hidden]),#av-light[open]{animation:av-in .35s ease-out}@keyframes av-in{from{opacity:0;transform:translateY(6px)}}}
+@media screen and (max-width:600px){
+.av-bar{gap:0;margin-bottom:14px}
+.av-bar button{padding:10px 2.6vw;font-size:clamp(12px,3.5vw,14px);min-height:44px}
+#sides{display:flex;border-top:1px solid var(--line);padding-top:8px}
+#sides button{background:none;color:var(--muted)}
+#sides button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.av-pair{grid-template-columns:minmax(0,1fr);max-width:min(100%,max(240px,34svh));gap:18px}
+.av-pair p{width:calc(100vw - 40px);margin-inline:0;justify-self:center}
+.av-pair figcaption,[data-side="0"] figure:last-of-type,[data-side="1"] figure:first-of-type{display:none}
+}
+@media print{#propuestas{break-before:page}.av-bar,#av-light,button.av-shot:after{display:none}#concepts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.av-pair:last-child{grid-column:1/-1}.av-pair[hidden],.av-pair{display:grid;width:100%;break-inside:avoid;gap:8px 18px;max-width:310px;margin-bottom:18px}.av-pair h3{display:block}.av-pair p,.av-pair figcaption{font-size:12px;margin:0}.av-pair:last-child{max-width:610px}}
 </style></head><body>
-<header class="nav"><a class="brand" href="/" aria-label="Navas Visual"><svg class="mark" viewBox="0 0 87 87" fill="currentColor" aria-hidden="true"><path d="M44.23 0H24.17L0 41.98H20.06L44.23 0ZM58.9708 0H57.0508L17.6108 68.81C13.1708 76.56 18.7608 86.21 27.6908 86.21L68.0908 15.74C72.1108 8.73 67.0508 0 58.9708 0ZM86.1206 44.23H66.0606L41.8906 86.21C54.3006 86.21 65.7706 79.58 71.9606 68.82L86.1206 44.22V44.23Z"/></svg><span class="brand-text">Navas Visual<small>DISEÑO VISUAL DIGITAL</small></span></a><nav class="navlinks" aria-label="Propuesta"><a href="#necesidad">Necesidad</a><a href="#alcance">Alcance</a><a href="#propuestas" hidden id="visual-link">Propuestas</a><a href="#cronograma">Cronograma</a><a href="#inversion">Inversión</a></nav><button class="pill" type="button" id="print">Imprimir / PDF</button></header>
+<header class="nav"><a class="brand" href="/" aria-label="Navas Visual"><svg class="mark" viewBox="0 0 87 87" fill="currentColor" aria-hidden="true"><path d="M44.23 0H24.17L0 41.98H20.06L44.23 0ZM58.9708 0H57.0508L17.6108 68.81C13.1708 76.56 18.7608 86.21 27.6908 86.21L68.0908 15.74C72.1108 8.73 67.0508 0 58.9708 0ZM86.1206 44.23H66.0606L41.8906 86.21C54.3006 86.21 65.7706 79.58 71.9606 68.82L86.1206 44.22V44.23Z"/></svg><span class="brand-text">Navas Visual<small>DISEÑO VISUAL DIGITAL</small></span></a><nav class="navlinks" aria-label="Propuesta"><a href="#necesidad">Necesidad</a><a href="#alcance">Alcance</a><a href="#propuestas" id="visual-link">Propuestas</a><a href="#cronograma">Cronograma</a><a href="#inversion">Inversión</a></nav><button class="pill" type="button" id="print">Imprimir / PDF</button></header>
 <main><section class="hero"><div class="wrap"><div><p class="label">Propuesta comercial · 19 diciembre 2026</p><h1>Una nueva etapa,<br><em>una identidad coherente.</em></h1><p>Una propuesta de diseño e identidad digital para conectar la marca personal, el centro y la escuela.</p></div><aside class="hero-aside"><span>Preparado para</span><strong>Ángela Vazi<br>Centro VAMA<br>Escuela VAMA</strong></aside></div></section>
 <section class="section" id="necesidad"><div class="wrap"><div class="heading reveal"><div><p class="label">La necesidad</p><h2>¿Qué necesita el proyecto?</h2></div><p>Actualizar la presencia visual de Ángela Vazi y construir un ecosistema de marcas y plataformas que funcione de forma coordinada.</p></div><div class="need reveal"><article><h3>Ángela Vazi</h3><p>Refrescar su imagen actual y renovar su sitio web, con una comunicación más clara y contemporánea.</p></article><article><h3>Centro VAMA</h3><p>Definir una identidad visual consistente, unificar los programas y desarrollar la web divulgativa.</p></article><article><h3>Escuela VAMA</h3><p>Establecer colores y tipografías para que su equipo aplique la identidad en la plataforma académica.</p></article></div></div></section>
 <section class="section" id="alcance"><div class="wrap"><div class="heading reveal"><div><p class="label">La solución</p><h2>Alcance del proyecto.</h2></div><p>Dos sitios web, 71 páginas y diez nuevas identidades de programas y talleres.</p></div><div class="scope reveal"><article class="scope-row"><h3>Ángela Vazi</h3><p>Refrescamiento de identidad, con posible ajuste o rediseño del logo si es necesario. Rediseño y desarrollo WordPress.</p><strong>8 páginas</strong></article><article class="scope-row"><h3>Centro VAMA</h3><p>Manual de marca desde el logo existente, diez logotipos y diseño y desarrollo de su web.</p><strong>63 páginas</strong></article><article class="scope-row"><h3>Escuela VAMA</h3><p>Directrices cromáticas y tipográficas documentadas para su equipo.</p><strong>Incluido</strong></article></div>
 <details class="details reveal"><summary>Ver estructura de las 71 páginas</summary><div class="detail-body table-scroll"><table><thead><tr><th>Contenido</th><th>Ángela Vazi</th><th>Centro VAMA</th></tr></thead><tbody><tr><td>Generales</td><td>5</td><td>2</td></tr><tr><td>Programas + agradecimiento</td><td>—</td><td>12 + 12</td></tr><tr><td>Talleres + agradecimiento</td><td>—</td><td>10 + 9</td></tr><tr><td>Webinars + agradecimiento</td><td>—</td><td>6 + 6</td></tr><tr><td>Legales</td><td>3</td><td>6</td></tr><tr><td><strong>Total</strong></td><td><strong>8</strong></td><td><strong>63</strong></td></tr></tbody></table><p class="note">Ángela Vazi: Inicio, Sobre mí, Libro, Prensa, Podcast y tres páginas legales. Se utilizarán plantillas reutilizables para las familias de programas, talleres, webinars y agradecimientos.</p></div></details>
 <details class="details reveal"><summary>Ver entregables y logotipos</summary><div class="detail-body"><p><strong>Identidad:</strong> actualización de paleta, tipografías y recursos gráficos de Ángela Vazi (sin rehacer el manual completo); manual de Centro VAMA, convivencia de marcas y lineamientos de Escuela VAMA.</p><p><strong>Logotipos:</strong> SVG, PNG y editables.</p><ul class="logos"><li>Tanka</li><li>Método Nympha</li><li>Psicogenealogía</li><li>Tameana</li><li>Hipnoterapia regresiva</li><li>Diseño Humano by Ángels Antón</li><li>Taller de Merecimiento</li><li>Activación Manifestación Cuántica</li><li>Visión Pineal</li><li>Negocios 5ª Dimensión</li></ul><p><strong>Web:</strong> versiones adaptadas a ordenador, tablet y móvil, plantillas reutilizables, editables, animaciones acordadas, enlaces Hotmart, formularios, SEO básico, rendimiento y accesos.</p></div></details></div></section>
-<!-- Los conceptos se incorporarán aquí cuando Navas Visual entregue sus diseños. -->
-<section class="section visuals" id="propuestas" hidden><div class="wrap"><div class="heading reveal"><div><p class="label">Dirección creativa</p><h2>Propuestas visuales.</h2></div><p>Exploraciones de diseño para la evolución de la identidad y la experiencia digital.</p></div><div class="concept-grid" id="concepts"></div></div></section>
+<section class="section visuals" id="propuestas"><div class="wrap">
+<div class="heading reveal"><div><p class="label">Ángela Vazi · Concepto web</p><h2>Antes y después.</h2></div><p>¿Cómo se vería angelavazi.com con una portada más sencilla y un menú pensado para el móvil? Estas primeras ideas muestran la dirección del rediseño.</p></div>
+<div id="concepts" data-side="0">
+<div class="av-bar" id="views" role="group" aria-label="Vista"><button type="button" aria-pressed="true">Portada móvil</button><button type="button" aria-pressed="false">Menú móvil</button><button type="button" aria-pressed="false">Escritorio</button></div>
+<div class="av-bar" id="sides" role="group" aria-label="Diseño"><button type="button" aria-pressed="true">Diseño actual</button><button type="button" aria-pressed="false">Propuesta</button></div>
+<article class="av-pair" ><h3>Portada móvil</h3>
+<figure><figcaption>Diseño actual</figcaption>
+<button type="button" class="av-shot" aria-label="Ampliar portada móvil · Diseño actual" style="aspect-ratio:419/914"><img src="/propuestas/av-img/movil.webp" alt="Título largo sobre el retrato de Ángela" style="width:488.7828162291169%;left:-21.718377088305488%;top:-27.571115973741794%"></button></figure>
+<figure><figcaption>Propuesta</figcaption>
+<button type="button" class="av-shot" aria-label="Ampliar portada móvil · Propuesta" style="aspect-ratio:419/914"><img src="/propuestas/av-img/movil.webp" alt="Retrato sobre el título «Despierta tu verdadero potencial» y acceso a los programas" style="width:488.7828162291169%;left:-244.63007159904535%;top:-27.571115973741794%"></button></figure>
+<p>El retrato de Ángela gana espacio y el botón «Explora los programas» queda justo debajo del mensaje principal.</p></article>
+<article class="av-pair" hidden><h3>Menú móvil</h3>
+<figure><figcaption>Diseño actual</figcaption>
+<button type="button" class="av-shot" aria-label="Ampliar menú móvil · Diseño actual" style="aspect-ratio:416/911"><img src="/propuestas/av-img/movil.webp" alt="Desplegable estrecho sobre el texto de la portada" style="width:492.3076923076923%;left:-133.65384615384616%;top:-27.66190998902305%"></button></figure>
+<figure><figcaption>Propuesta</figcaption>
+<button type="button" class="av-shot" aria-label="Ampliar menú móvil · Propuesta" style="aspect-ratio:416/911"><img src="/propuestas/av-img/movil.webp" alt="Panel lateral claro con enlaces separados y acceso a Regalo" style="width:492.3076923076923%;left:-358.1730769230769%;top:-27.66190998902305%"></button></figure>
+<p>El desplegable se convierte en un panel lateral con más espacio entre enlaces para facilitar la selección con el dedo.</p></article>
+<article class="av-pair" hidden><h3>Escritorio</h3>
+<figure><figcaption>Diseño actual</figcaption>
+<button type="button" class="av-shot" aria-label="Ampliar escritorio · Diseño actual" style="aspect-ratio:1816/819"><img src="/propuestas/av-img/actual.webp" alt="Mensaje centrado sobre la fotografía" style="width:112.77533039647577%;left:-6.387665198237886%;top:-32.6007326007326%"></button></figure>
+<figure><figcaption>Propuesta</figcaption>
+<button type="button" class="av-shot" aria-label="Ampliar escritorio · Propuesta" style="aspect-ratio:1608/974"><img src="/propuestas/av-img/propuesta.webp" alt="Mensaje a la izquierda y botón para explorar los programas" style="width:127.363184079602%;left:-13.681592039800995%;top:-24.84599589322382%"></button></figure>
+<p>El título se acorta y pasa a la izquierda para dejar visible el rostro de Ángela y destacar el acceso a los programas.</p></article>
+</div></div>
+<dialog id="av-light"><form method="dialog"><span></span><button aria-label="Cerrar" autofocus>×</button></form><div></div></dialog>
+</section><script>
+(()=>{
+const root=document.querySelector('#concepts'), pairs=[...root.querySelectorAll('article')],light=document.querySelector('#av-light');
+function bind(id,change){
+ const buttons=[...root.querySelectorAll(id+' button')];
+ buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ change(i);
+ });
+}
+bind('#views',index=>pairs.forEach((pair,i)=>pair.hidden=index!==i));
+bind('#sides',index=>root.dataset.side=index);
+root.querySelectorAll('button.av-shot').forEach(btn=>btn.onclick=()=>{
+ const box=light.querySelector('div');
+ box.className='av-shot';
+ box.style.aspectRatio=btn.style.aspectRatio;
+ const [w,h]=btn.style.aspectRatio.split('/').map(Number);
+ box.style.width='min(93vw,'+(81*w/h)+'dvh,'+w+'px)';
+ box.replaceChildren(btn.querySelector('img').cloneNode());
+ light.querySelector('span').textContent=btn.getAttribute('aria-label').slice(8);
+ light.showModal();
+});
+light.onclick=e=>{if(e.target===light)light.close()};
+})();
+</script>
 <section class="section" id="cronograma"><div class="wrap"><div class="heading reveal"><div><p class="label">Plan de trabajo</p><h2>Cuatro fases.</h2></div><p>Un proceso gradual, con validaciones entre cada fase.</p></div><div class="timeline reveal"><article class="step"><time datetime="2026-12-23">23 DIC. 2026</time><h3>Identidad Ángela Vazi</h3><p>Refrescamiento visual.</p></article><article class="step"><time datetime="2026-12-30">30 DIC. 2026</time><h3>Web Ángela Vazi</h3><p>Diseño, desarrollo y entrega.</p></article><article class="step"><time datetime="2027-01-15">15 ENE. 2027</time><h3>Branding Centro VAMA</h3><p>Manual, logotipos y lineamientos para la escuela.</p></article><article class="step"><time datetime="2027-01-25">25 ENE. 2027</time><h3>Web Centro VAMA</h3><p>Diseño, desarrollo, pruebas y entrega.</p></article></div><p class="note reveal">Fechas orientativas sujetas a materiales, validaciones, días festivos y complejidad técnica.</p><details class="details reveal"><summary>Condiciones del proyecto</summary><div class="detail-body"><p><strong>Materiales y revisiones:</strong> el cliente suministra textos, imágenes, videos, manuales, logos, textos legales y accesos. Dos rondas de correcciones consolidadas por fase.</p><p><strong>No incluye:</strong> desarrollo ni migración de Escuela VAMA, redacción, hosting, dominios, licencias, automatizaciones avanzadas, configuración de productos o pagos en Hotmart ni mantenimiento mensual posterior.</p><p><strong>Alcance y fechas:</strong> presupuesto y calendario orientativos, sujetos a confirmación. Retrasos pueden desplazar entregas; páginas o funcionalidades adicionales se cotizan aparte.</p><p>Impuestos o retenciones se confirmarán antes del acuerdo.</p></div></details></div></section>
 <section class="investment" id="inversion"><div class="wrap"><p class="label reveal">Inversión integral estimada</p><div class="budget reveal"><div><h2 class="amount">3.500 €</h2><p class="note">Identidad, diseño y desarrollo para el alcance descrito.</p></div><div><div class="price-row"><span>Refrescamiento y web Ángela Vazi</span><strong>600 €</strong></div><div class="price-row"><span>Branding y manual Centro VAMA</span><strong>400 €</strong></div><div class="price-row"><span>10 logotipos</span><strong>500 €</strong></div><div class="price-row"><span>Web Centro VAMA</span><strong>2.000 €</strong></div><div class="price-row"><span>Lineamientos Escuela VAMA</span><strong>Incluido</strong></div></div></div><h3 class="payment-title reveal">Forma de pago</h3><div class="payment reveal"><article><strong>40%</strong><h3>1.400 €</h3><p>Reserva e inicio.</p></article><article><strong>30%</strong><h3>1.050 €</h3><p>Aprobación de los diseños de ambas webs.</p></article><article><strong>30%</strong><h3>1.050 €</h3><p>Entrega final, antes de publicar Centro VAMA.</p></article></div></div></section></main>
 <footer class="footer"><div class="wrap"><span>Luis Navas · Navas Visual</span><a href="/">navasvisual.com</a></div></footer>
