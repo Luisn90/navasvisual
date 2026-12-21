@@ -18,6 +18,9 @@
     },
     "api/contacto.mjs": {
       "maxDuration": 30
+    },
+    "api/facturas.mjs": {
+      "maxDuration": 60
     }
   },
   "rewrites": [
