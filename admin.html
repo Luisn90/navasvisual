@@ -10,6 +10,7 @@
 <link rel="manifest" href="/site.webmanifest" />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/admin-facturas.css" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -219,6 +220,7 @@
     <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard"><span class="icon">▦</span> Dashboard</div>
     <div class="nav-item" onclick="showPage('projects')" id="nav-projects"><span class="icon">◫</span> Proyectos</div>
     <div class="nav-item" onclick="showPage('presupuestos')" id="nav-presupuestos"><span class="icon">❏</span> Presupuestos <span class="nav-badge" id="presBadge" hidden></span></div>
+    <div class="nav-item" onclick="showPage('facturas')" id="nav-facturas"><span class="icon">▤</span> Facturas</div>
     <div class="nav-item" onclick="showPage('team')" id="nav-team"><span class="icon">◉</span> Equipo <span class="nav-badge" id="teamBadge" hidden></span></div>
     <div class="sidebar-footer">
       <div class="user-info" id="userEmail">—</div>
@@ -231,6 +233,9 @@
     <div id="page-team" style="display:none">
       <iframe id="teamFrame" class="team-frame" title="Oficina de agentes"></iframe>
     </div>
+
+    <!-- FACTURAS -->
+    <div id="page-facturas" style="display:none"></div>
 
     <!-- DASHBOARD -->
     <div id="page-dashboard">
@@ -613,6 +618,7 @@ async function showApp(email) {
 }
 
 async function handleLogout() {
+  window.NVFacturas?.clear();
   await sb.auth.signOut();
   document.getElementById('loginScreen').style.display='flex';
   document.getElementById('app').classList.remove('visible');
@@ -620,11 +626,12 @@ async function handleLogout() {
 
 // PAGES
 function showPage(page) {
-  ['dashboard','projects','presupuestos','team'].forEach(p => {
+  ['dashboard','projects','presupuestos','facturas','team'].forEach(p => {
     document.getElementById('page-'+p).style.display = p===page ? 'block' : 'none';
     document.getElementById('nav-'+p).classList.toggle('active', p===page);
   });
   document.querySelector('.main').classList.toggle('full', page==='team');
+  if (page==='facturas') window.NVFacturas?.load();
   // La oficina 3D se carga solo la primera vez que se abre la sección
   const frame = document.getElementById('teamFrame');
   if (page==='team' && !frame.src) frame.src = 'admin-equipo.html';
@@ -1027,5 +1034,7 @@ sb.auth.getSession().then(({ data, error }) => {
   }
 }).catch(() => { if (recoveringPassword) showRecovery(false); });
 </script>
+<script src="/admin-facturas.js"></script>
 </body>
 </html>
+
