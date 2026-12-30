@@ -30,7 +30,6 @@ export const logos = ['Tipográfico','Monograma','Abstracto','Orgánico','Geomé
 export const simbolos = ['Mariposas','Geometría sagrada','Estrellas','Eclipses','Flor de loto','Ondas','Portales','Rayos de sol','Alas','Espirales','Órbitas','Sin símbolos','Ojo interior','Manos','Ramas y hojas','Fases lunares','Meditación','Serpiente','Alquimia']
 export const materiales = ['Seda','Metal dorado','Cristal','Papel en relieve','Piedra','Luz difusa','Arcilla','Cuarzo','Lino']
 export const fotos = ['Cercana y natural','Poética y conceptual','Editorial en blanco y negro','Paisajes sin personas','Gestos y luz','Naturaleza en detalle','Escenas de meditación','Reflejos en el agua','Retrato con símbolos']
-export const marcas = ['Identidad unificada','Familia de marcas','Identidades independientes']
 export const partes = ['Logo de Centro VAMA','Logo de Ángela Vazi','Colores','Tipografías','Simbología','Fotografía']
 export const cambios = ['Conservar','Evolucionar','Rediseñar','A tu criterio']
 export const libertad = ['Seguir mis preferencias','Explorar a partir de mis ideas','Sorprenderme con libertad total']
@@ -40,8 +39,8 @@ export const campos = {
  paletas:['Paletas',5,paletas,paletas.length], tonos:['Tonos individuales',5,tonos,tonos.length], favorito:['Color personalizado',5,7], evitar:['Colores que evitar',5,180],
  fuentes:['Tipografía',6,fuentes,4], logos:['Tipo de logo',6,logos,3],
  simbolos:['Símbolos',7,simbolos,5], otros:['Otros símbolos',7,220], materiales:['Materiales',7,materiales,3], fotos:['Fotografía',7,fotos,2],
- marcas:['Relación entre marcas',8,marcas,1], cambios:['Identidad actual',9,cambios,6],
- enlaces:['Enlaces y referencias',10,900], notas:['Comentarios',10,1000], libertad:['Libertad creativa',10,libertad,1]
+ cambios:['Identidad actual',8,cambios,6],
+ enlaces:['Enlaces y referencias',9,900], notas:['Comentarios',9,1000], libertad:['Libertad creativa',9,libertad,1]
 }
 export function resumen(s){
  return Object.entries(campos).map(([k,[label,step,opts]])=>{

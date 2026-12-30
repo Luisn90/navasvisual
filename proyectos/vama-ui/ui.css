@@ -32,7 +32,6 @@ input[type=range]{display:block;accent-color:var(--ink);width:100%;margin:4px 0;
 .specimen{padding:18px 14px 8px;width:100%;text-align:center;font-size:14px}.specimen b{font-size:clamp(24px,3.1vw,54px);font-weight:400;display:block;line-height:1.2;margin-bottom:8px}
 .choice>.pic{width:100%}
 .row{padding:14px 0;border-bottom:1px solid var(--rule)}.row select{width:49%;padding:11px}.row>span{flex:1}
-.desc{padding:0 32px 15px 14px;color:var(--soft);font-size:14px}
 .upload{border:1px dashed #777;border-radius:15px;padding:24px;display:grid;text-align:center;cursor:pointer;position:relative;background:#ffffff70}.upload:focus-within{outline:2px solid var(--ink)}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file img{width:55px;height:55px;object-fit:cover;border-radius:7px}.file span{overflow-wrap:anywhere}
 #toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;z-index:4;background:var(--ink);color:white;padding:14px 21px;border-radius:16px;font-size:15px}
 details{border-bottom:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-size:18px}dl{font-size:15px}dt{color:var(--soft);margin-top:12px}dd{white-space:pre-line;margin:4px 0;overflow-wrap:anywhere}.edit{color:var(--ink);text-decoration:underline}.enter{animation:in .32s ease both}
@@ -62,8 +61,6 @@ p{color:#5f5f5e;line-height:1.55}#welcome p{max-width:47ch;font-size:clamp(17px,
 h2{font-size:clamp(36px,3.7vw,55px);outline:none}
 #page>p{margin:15px 0 28px;max-width:65ch;font-size:17px}
 footer{width:100%;position:fixed;bottom:0;left:0;justify-content:space-between;background:var(--bg);border-top:1px solid var(--rule);padding:18px max(var(--pad),(100vw - var(--page))/2) calc(18px + env(safe-area-inset-bottom));z-index:2}
-[aria-label="Relación entre marcas"] .label{font-size:18px;padding:18px 20px 5px}
-.desc{padding:0 44px 20px 20px;font-size:15px}
 
 .specimen{padding-top:25px}.specimen b{font-size:clamp(28px,4vw,48px)}
 @media(max-width:900px){.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.label{padding-left:10px;font-size:13px}}

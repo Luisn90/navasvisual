@@ -53,7 +53,7 @@ export async function handleVama(req,env=process.env,deliver=fetch){
   if(b.length<100||b[0]!==255||b[1]!==216||b[2]!==255||b.at(-2)!==255||b.at(-1)!==217)return result(400)
   attachments.push({filename:'vama-referencia-'+(attachments.length+1)+'.jpg',content,content_type:'image/jpeg'})
  }
- const rows=resumen(answers)
+ const rows=[{label:'Criterio de diseño de Navas Visual',v:'Centro VAMA define la identidad visual base. Ángela Vazi, los programas, los talleres y los demás servicios comparten esa identidad y se distinguen por sus variantes de color.'},...resumen(answers)]
  const text=rows.map(r=>r.label+'\n'+r.v).join('\n\n')+'\n\nImágenes adjuntas · '+images.length
  const id=createHash('sha256').update(text).update(JSON.stringify(attachments)).digest('hex')
  const bars=answers.paletas.map(i=>'<p>'+paletas[i]+'</p><table width="100%" cellspacing="0" cellpadding="0"><tr>'+colores[i].map(c=>'<td height="42" width="20%" bgcolor="'+c+'"></td>').join('')+'</tr></table>').join('')
