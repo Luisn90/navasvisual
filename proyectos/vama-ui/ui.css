@@ -28,9 +28,9 @@ textarea,input[type=text],select{display:block;border:1px solid #ccc;border-radi
 input[type=range]{display:block;accent-color:var(--ink);width:100%;margin:4px 0;height:26px;cursor:pointer}
 .pic{display:block;background:url(atlas.webp) var(--x) var(--y)/306% 306%;aspect-ratio:1;min-width:0}
 .collage{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;width:100%;aspect-ratio:1.68;overflow:hidden}.collage>.pic:first-child{grid-row:span 2}.collage .pic{aspect-ratio:auto;height:100%;width:100%}
-.collage .pic{background-size:304% 350%}.detail{display:grid;min-height:0}.swatches{display:flex;width:100%;height:38px}.swatches b{flex:1}.pal{display:flex;width:100%;height:85px}.pal>.pic{width:85px}.pal .swatches{height:100%}.custom{display:flex;gap:12px;align-items:center;margin-top:15px;flex-wrap:wrap;font-size:14px}input[type=color]{width:56px;height:36px;background:none;border:0;padding:0;cursor:pointer}
+.collage .pic{background-size:304% 350%}.swatches{display:flex;width:100%;height:38px}.swatches b{flex:1}.custom{display:flex;gap:12px;align-items:center;margin-top:15px;flex-wrap:wrap;font-size:14px}input[type=color]{width:56px;height:36px;background:none;border:0;padding:0;cursor:pointer}
 .specimen{padding:18px 14px 8px;width:100%;text-align:center;font-size:14px}.specimen b{font-size:clamp(24px,3.1vw,54px);font-weight:400;display:block;line-height:1.2;margin-bottom:8px}
-.sign,.symbol{width:100%;display:grid;place-items:center;height:88px;text-align:center;color:var(--ink)}.sign svg,.symbol svg{width:64px;height:64px}.symbol{height:68px;margin-top:10px}.symbol svg{width:50px;height:50px}.choice>.pic{width:100%;aspect-ratio:1.15;background-size:305% 345%}
+.symbol{width:100%;display:grid;place-items:center;height:88px;text-align:center;color:var(--ink)}.symbol{height:68px;margin-top:10px}.symbol svg{width:50px;height:50px}.choice>.pic{width:100%;aspect-ratio:1.15;background-size:305% 345%}
 .row{padding:14px 0;border-bottom:1px solid var(--rule)}.row select{width:49%;padding:11px}.row>span{flex:1}
 .desc{padding:0 32px 15px 14px;color:var(--soft);font-size:14px}
 .upload{border:1px dashed #777;border-radius:15px;padding:24px;display:grid;text-align:center;cursor:pointer;position:relative;background:#ffffff70}.upload:focus-within{outline:2px solid var(--ink)}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file img{width:55px;height:55px;object-fit:cover;border-radius:7px}.file span{overflow-wrap:anywhere}
@@ -75,4 +75,59 @@ footer{width:100%;position:fixed;bottom:0;left:0;justify-content:space-between;b
  .specimen{font-size:13px;padding:14px 8px 6px}.specimen b{font-size:7vw}.chips .choice{padding:10px 14px;font-size:15px}.chips{gap:7px}.primary{padding:13px 20px;gap:14px;font-size:15px}.row{font-size:15px}#save{display:none}.eyebrow{font-size:10px}#phase{letter-spacing:.12em}.scale>div{font-size:14px}.scale output{font-size:11px}
 }
 @media print{header,footer,#progress,button,#toast{display:none!important}#wizard{width:100%;padding:0}details{break-inside:avoid}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+@font-face{font-family:'Fraunces';src:url(fraunces.woff2);font-display:swap}
+@font-face{font-family:'Great Vibes';src:url(great-vibes.woff2);font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(space-grotesk.woff2);font-display:swap}
+@font-face{font-family:'Quicksand';src:url(quicksand.woff2);font-display:swap}
+@font-face{font-family:'Libre Baskerville';src:url(libre-baskerville.woff2);font-display:swap}
+@font-face{font-family:'Marcellus';src:url(marcellus.woff2);font-display:swap}
+@font-face{font-family:'Parisienne';src:url(parisienne.woff2);font-display:swap}
+@font-face{font-family:'Oswald';src:url(oswald.woff2);font-display:swap}
+.pic.more{background-image:url(referencias.webp)}
+.otherStyle{margin:28px 0 16px}
+.discards .chips{margin-top:18px}
+.discards .hint{margin-left:8px}
+[aria-label="Dirección artística"] .swatches{height:23px}
+[aria-label="Dirección artística"] .label{margin:auto 0}
+[aria-label="Dirección artística"] .choice:after{top:auto;bottom:13px}
+[aria-label="Dirección artística"] .choice{background:#fff}
+.paletteGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}
+.set{border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+.set:has(.paletteName.on){border-color:#181818;box-shadow:0 0 0 1px #181818}
+.tones{display:grid;grid-template-columns:repeat(5,1fr);height:70px}
+.tone{position:relative;display:grid;place-items:center;border-radius:0}
+.tone:focus-visible,.paletteName:focus-visible{outline:2px solid #111;outline-offset:-3px;box-shadow:inset 0 0 0 5px #fff}
+.tone.on:after{content:'✓';display:block;color:#111;background:#fff;box-shadow:0 1px 4px #0003;border-radius:50%;width:20px;height:20px;font:14px/20px Arial}
+.tone:hover{box-shadow:inset 0 0 0 2px #fff8}
+.paletteName{border:0;border-radius:0;width:100%}.paletteName.on{box-shadow:none}
+.selection{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.selection strong{font-size:16px;font-weight:550}
+#totals{font-size:14px;color:var(--soft)}
+#picked{display:flex;gap:7px;flex-wrap:wrap}
+#picked:not(:empty){margin-bottom:20px}
+.picked{display:flex;align-items:center;gap:7px;background:white;color:var(--ink);border:1px solid var(--rule);font-size:13px;padding:5px 12px 5px 7px;border-radius:22px}
+.picked span{width:21px;height:21px;border:1px solid #1111;border-radius:50%}
+.specimen{display:grid;place-items:center;min-height:110px;padding:14px 5px 8px;line-height:1.5;font-size:16px}
+.specimen b{font-size:36px;margin:0}
+[aria-label="Tipografía"] .label{margin-top:auto}
+[aria-label="Tipografía"] .choice{justify-content:space-between}
+.logoBlock{padding-top:32px}.logoBlock h3{font-size:clamp(25px,3.3vw,35px);letter-spacing:-.045em;margin:0 0 4px}
+.logoBlock p{margin-bottom:18px}
+.logoSample{width:100%;background:#fdfdfd;display:grid;place-items:center;aspect-ratio:1.48;overflow:hidden}
+.logoSample>span{display:block;height:100%;aspect-ratio:1;background:url(logotipos.webp) var(--x) var(--y)/300% 300% no-repeat;mix-blend-mode:multiply}
+.logoBlock .label{border-top:1px solid var(--rule);width:100%;margin-top:auto}
+@media (min-width:621px) and (max-width:840px){[aria-label="Tipografía"]{grid-template-columns:repeat(3,minmax(0,1fr))}.paletteGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .paletteGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+ .tones{height:57px}.paletteName .label{padding:12px 25px 12px 9px;font-size:12px}
+ .selection{gap:4px}#totals{font-size:12px}
+ .logoSample{aspect-ratio:1.14}.logoBlock .label{font-size:12px}
+ [aria-label="Dirección artística"] .collage{aspect-ratio:1.45}
+ [aria-label="Dirección artística"] .collage .pic{background-size:310% 315%}
+ [aria-label="Dirección artística"] .label{font-size:12px;padding:9px 25px 10px 8px;overflow-wrap:anywhere}
+ [aria-label="Dirección artística"] .swatches{height:16px}
+ .specimen{font-size:14px;min-height:95px}.specimen b{font-size:30px}
+}
+@media(max-width:380px){.paletteGrid{grid-template-columns:1fr}.tones{height:52px}[aria-label="Dirección artística"]{grid-template-columns:1fr}[aria-label="Dirección artística"] .collage{aspect-ratio:1.78}}
 

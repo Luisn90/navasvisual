@@ -1,12 +1,12 @@
-import {rasgos,ejes,estilos,paletas,colores,fuentes,logos,simbolos,materiales,fotos,marcas,partes,cambios,libertad,campos,resumen} from './datos.mjs'
+import {rasgos,ejes,estilos,paletas,colores,fuentes,logos,simbolos,materiales,fotos,marcas,partes,cambios,libertad,campos,resumen} from './datos.mjs?v=3'
 const $=id=>document.getElementById(id),page=$('page'), next=$('next')
 const key='nv.vama.1', titles=['','La esencia','Personalidad','Equilibrio','Dirección artística','Paleta de color','Tipografía y logo','Universo visual','Las marcas','Identidad actual','Referencias','Tu resumen','Enviado']
-const headings=['','¿Qué significa VAMA para ti?','¿Cómo se siente VAMA?','Encuentra tu equilibrio','¿Qué estilo te representa?','Elige tus colores','¿Qué tipografías te gustan?','Elige los detalles','¿Cómo se relacionan las marcas?','¿Qué te gustaría conservar?','Tu toque personal','Tus respuestas','Gracias, Ángela']
-const tips=['','Cuéntanos en una o dos frases de dónde viene el nombre o qué te gustaría transmitir.','Elige hasta cinco palabras que quieras que recuerde quien descubra el centro.','Mueve cada punto hacia el estilo que prefieras. Puedes dejar sin tocar los que quieras decidir más adelante.','Elige hasta dos grupos de imágenes que transmitan la sensación que buscas.','Selecciona hasta dos paletas. También puedes añadir un color concreto o indicar qué tonos prefieres evitar.','Compara las mismas letras en distintas fuentes y elige hasta dos opciones.','Elige hasta cinco símbolos. También puedes dejar que la tipografía sea la protagonista.','¿Cuánto deberían parecerse Centro VAMA, tu marca personal y los programas?','Para cada elemento, decide qué quieres mantener y qué podemos explorar.','Puedes compartir referencias y dejarnos una última indicación antes de revisar tu selección.','Abre cada apartado para revisar o editar tus respuestas antes de enviarlas.','Tus respuestas se han enviado a Navas Visual. Puedes guardar una copia de tu selección.']
+const headings=['','¿Qué significa VAMA para ti?','¿Cómo se siente VAMA?','Encuentra tu equilibrio','¿Qué estilo te representa?','Elige tus colores','¿Qué tipografías te gustan?','Elige los detalles','¿Cómo se relacionan las marcas?','¿Qué te gustaría conservar?','Tu toque personal','Tus respuestas','¡Gracias!']
+const tips=['','Cuéntanos en una o dos frases de dónde viene el nombre o qué te gustaría transmitir.','Elige hasta cinco palabras que quieras que recuerde quien descubra el centro.','Mueve cada punto hacia el estilo que prefieras. Puedes dejar sin tocar los que quieras decidir más adelante.','Elige hasta tres estilos. Si tienes otra idea, puedes describirla con tus palabras.','Toca los colores que te gusten o el nombre de una paleta para elegirla completa. Puedes combinar tantas opciones como quieras.','Elige hasta cuatro fuentes. Más abajo puedes comparar nueve estilos de logotipo.','Elige hasta cinco símbolos. También puedes dejar que la tipografía sea la protagonista.','¿Cuánto deberían parecerse Centro VAMA, tu marca personal y los programas?','Para cada elemento, decide qué quieres mantener y qué podemos explorar.','Puedes compartir referencias y dejarnos una última indicación antes de revisar tu selección.','Abre cada apartado para revisar o editar tus respuestas antes de enviarlas.','Tus respuestas se han enviado a Navas Visual. Puedes guardar una copia de tu selección.']
 let s=Object.fromEntries(Object.entries(campos).map(([k,[,,opt]])=>[k,Array.isArray(opt)?[]:'']))
 s.ejes=Array(8).fill(null);s.cambios=Array(6).fill(null)
 let step=0,last=0,files=[],saved=true,busy=false,timer
-try{const draft=JSON.parse(localStorage.getItem(key));if(draft){s=draft.s;last=draft.step;files=draft.files;$('start').innerHTML='Continuar <span>⟶</span>';$('reset').hidden=false}
+try{const draft=JSON.parse(localStorage.getItem(key));if(draft){s={...s,...draft.s};last=draft.step;files=draft.files;$('start').innerHTML='Continuar <span>⟶</span>';$('reset').hidden=false}
 localStorage.setItem(key+'.test','1');localStorage.removeItem(key+'.test')}catch{saved=false;$('memory').textContent='Solo esta sesión'}
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4300)}
 function save(){
@@ -16,7 +16,7 @@ function save(){
  $('save').textContent=saved?'Guardado en este dispositivo':'Solo en esta sesión'
 }
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-const pic=i=>'<span aria-hidden="true" class="pic" style="--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*50+'%"></span>'
+const pic=i=>'<span aria-hidden="true" class="pic'+(i>=9?' more':'')+'" style="--x:'+i%3*50+'%;--y:'+Math.floor(i%9/3)*50+'%"></span>'
 const swatch=i=>'<span class="swatches">'+colores[i].map(c=>'<b style="background:'+c+'" title="'+c+'"></b>').join('')+'</span>'
 function icon(i){
 const rotate=(n,shape)=>Array.from({length:n},(_,j)=>'<g transform="rotate('+360*j/n+' 50 50)">'+shape+'</g>').join('')
@@ -32,14 +32,26 @@ rotate(24,'<path d="M50 7v27"/>'),
 '<path d="M50 83C53 35 27 29 8 15Q12 79 50 83Q88 79 92 15C73 29 47 35 50 83ZM19 40L50 83L81 40M50 83V19"/>',
 rotate(12,'<ellipse cx="50" cy="50" rx="22" ry="42"/>'),
 '<circle cx="50" cy="50" r="41"/>'+[10,23,34].map(n=>'<ellipse cx="50" cy="50" rx="'+n+'" ry="41"/><ellipse cx="50" cy="50" ry="'+n+'" rx="41"/>').join(''),
-'<path d="M16 84L84 16"/><circle cx="50" cy="50" r="41"/>',
-'<path d="M9 21H32M23 21L50 81L77 21M68 21H91M18 81L50 19L82 81M30 60H70"/>',
-'<circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38"/><path d="M29 33L50 76L71 33M32 64L50 28L68 64"/>'
+'<path d="M16 84L84 16"/><circle cx="50" cy="50" r="41"/>'
 ]
 return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'+paths[i]+'</svg>'
 }
-const mats=[0,3,5,4,2,1], photos=[6,7,8,1], palPics=[0,3,1,2,5,2,8,4], assoc=[0,2,5,1,7,4], sign=[11,12,9,4,1,13]
+const mats=[0,3,5,4,2,1], photos=[6,7,8,1]
+const assoc=[0,2,5,1,7,4,8,9,10,11,12,13,14,15,16]
+const refs=[[0,6,4],[1,7,5],[2,0,6],[3,1,0],[4,8,2],[5,4,1],[9,0,7],[10,16,11],[11,8,4],[12,17,2],[13,5,1],[14,2,17],[15,9,16],[16,8,15],[17,2,12]]
+function paletteGrid(){
+ return '<div class="paletteGrid">'+paletas.map((name,i)=>
+  '<div class="set" role="group" aria-label="'+name+'"><div class="tones">'+colores[i].map((hex,k)=>
+   '<button class="tone" data-k="tonos" data-i="'+(5*i+k)+'" title="'+hex+'" aria-label="Tono '+hex+'" style="background:'+hex+'"></button>').join('')+
+  '</div><button class="choice paletteName" data-k="paletas" data-i="'+i+'" aria-label="Paleta '+name+'">'+label(name)+'</button></div>').join('')+'</div>'
+}
+function chosenColors(){
+ return s.tonos.map(i=>'<button class="picked" data-remove-tone="'+i+'" aria-label="Quitar tono '+campos.tonos[2][i]+'"><span style="background:'+campos.tonos[2][i]+'"></span>'+campos.tonos[2][i]+' ×</button>').join('')
+}
 function refresh(){
+ if($('picked'))$('picked').innerHTML=chosenColors()
+ if($('totals'))$('totals').textContent=s.paletas.length+' '+(s.paletas.length===1?'paleta':'paletas')+' · '+s.tonos.length+' '+(s.tonos.length===1?'tono individual':'tonos individuales')
+
  document.querySelectorAll('[data-k]').forEach(el=>{let yes=s[el.dataset.k].includes(+el.dataset.i);el.classList.toggle('on',yes);el.setAttribute('aria-pressed',yes)})
  document.querySelectorAll('[data-count]').forEach(el=>{let k=el.dataset.count;el.textContent=s[k].length+' / '+campos[k][3]})
 }
@@ -55,9 +67,14 @@ switch(step){
 case 1:return field('esencia','Para mí, VAMA representa…',true)+'<small class="muted">Opcional · Puedes volver más tarde. El borrador se guarda en este navegador.</small>'
 case 2:return subtitle('Mis palabras','rasgos')+group('rasgos')
 case 3:return ejes.map((pair,i)=>{let [a,b]=pair.split(' / ');return '<label class="scale"><div>'+a+'<output id="out'+i+'">'+level(s.ejes[i])+'</output>'+b+'</div><input aria-label="'+pair+'" data-axis="'+i+'" type="range" min="0" max="100" step="5" value="'+(s.ejes[i]??50)+'"></label>'}).join('')
-case 4:return group('estilos',(i,v)=>'<span class="collage">'+pic(i)+pic([6,7,0,1,8,4][i])+'<span class="detail">'+pic([4,5,6,0,2,1][i])+'</span></span>'+swatch(assoc[i])+label(v),3,true)+subtitle('¿Qué estilos descartarías?')+group('descartar')
-case 5:return group('paletas',(i,v)=>'<span class="pal">'+pic(palPics[i])+swatch(i)+'</span>'+label(v),2,true)+'<div class="custom"><label for="color">Añadir un color propio</label><input id="color" type="color" value="'+(s.favorito||'#975976')+'"><button id="removeColor" class="plain">'+(s.favorito?s.favorito+' ×':'')+'</button></div>'+field('evitar','Tonos que prefieres evitar')
-case 6:return group('fuentes',(i,v)=>'<span class="specimen" style="font-family:'+v+'"><b>Aa Bb</b>El arte de crear.</span>'+label(v),2)+subtitle('Estilo del logotipo','logos')+group('logos',(i,v)=>'<span class="sign">'+(i?icon(sign[i]):'<span style="font:26px Italiana">Abc</span>')+'</span>'+label(v))
+case 4:return group('estilos',(i,v)=>'<span class="collage">'+refs[i].map(pic).join('')+'</span>'+swatch(assoc[i])+label(v),3)+
+ '<div class="otherStyle">'+field('estiloLibre','Describe lo que imaginas, aunque no aparezca entre las opciones…',true)+'</div>'+
+ '<details class="discards"><summary>¿Qué estilos descartarías? <span class="hint">Opcional</span></summary>'+group('descartar')+'</details>'
+case 5:return '<div class="selection"><strong>Tu selección</strong><span id="totals" aria-live="polite"></span></div><div id="picked"></div>'+paletteGrid()+
+ '<div class="custom"><label for="color">Añadir un color propio</label><input id="color" type="color" value="'+(s.favorito||'#975976')+'"><button id="removeColor" class="plain">'+(s.favorito?s.favorito+' ×':'')+'</button></div>'+field('evitar','Tonos que prefieres evitar')
+case 6:return group('fuentes',(i,v)=>'<span class="specimen" style="font-family:&quot;'+v+'&quot;"><b>Aa Bb</b>El arte de crear.</span>'+label(v),4)+
+ '<div class="logoBlock">'+subtitle('Estilo del logotipo','logos')+'<p>Elige hasta tres ejemplos por su forma o composición. Los nombres son ficticios.</p>'+
+ group('logos',(i,v)=>'<span class="logoSample"><span aria-hidden="true" style="--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*50+'%"></span></span>'+label(v))+'</div>'
 case 7:return group('simbolos',(i,v)=>'<span class="symbol">'+icon(i)+'</span>'+label(v),4)+field('otros','¿Hay algún elemento con un significado especial?')+subtitle('Materiales y texturas','materiales')+group('materiales',(i,v)=>pic(mats[i])+label(v))+subtitle('Fotografía','fotos')+group('fotos',(i,v)=>pic(photos[i])+label(v),2)
 case 8:return group('marcas',(i,v)=>label(v)+'<span class="desc">'+['Una misma paleta y tipografía para todas.','Una base común, con un color o símbolo propio para cada una.','Cada marca tiene su propio lenguaje visual.'][i]+'</span>',1)
 case 9:return partes.map((v,i)=>'<label class="row"><span>'+v+'</span><select data-part="'+i+'"><option value="">Sin definir</option>'+cambios.map((op,j)=>'<option value="'+j+'" '+(s.cambios[i]===j?'selected':'')+'>'+op+'</option>').join('')+'</select></label>').join('')+'<p class="hint">Estas preferencias orientan la propuesta. Cualquier cambio de alcance se acordará por separado.</p>'
@@ -87,7 +104,8 @@ document.addEventListener('click',e=>{
  const {k,i,go,remove}=b.dataset
  if(go)return render(+go)
  if(b.id==='print')return printAnswers()
- if(b.id==='removeColor'){s.favorito='';b.textContent='';$('color').value='#975976'}
+ if(b.dataset.removeTone!==undefined){s.tonos=s.tonos.filter(i=>i!==Number(b.dataset.removeTone))}
+ else if(b.id==='removeColor'){s.favorito='';b.textContent='';$('color').value='#975976'}
  else if(remove!==undefined){files.splice(+remove,1);$('uploads').innerHTML=fileList()}
  else if(k){
  let list=s[k],idx=+i,max=campos[k][3]
@@ -138,4 +156,5 @@ async function send(){
  lock(false);render(12)
  }catch(e){lock(false);next.textContent='Reintentar envío';$('error').textContent=e.message==='429'?'Espera unos minutos antes de intentarlo de nuevo.':'No se pudo confirmar el envío. Conservamos tus respuestas para que vuelvas a intentarlo. También puedes guardar una copia en PDF.';toast($('error').textContent)}
 }
+
 

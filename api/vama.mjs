@@ -1,6 +1,6 @@
 import './_seguro.mjs'
 import {createHash} from 'node:crypto'
-import {campos,resumen,paletas,colores} from '../proyectos/vama-ui/datos.mjs'
+import {campos,resumen,paletas,colores,tonos} from '../proyectos/vama-ui/datos.mjs'
 
 const attempts=new Map()
 const result=(status,body={accepted:false})=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
@@ -43,6 +43,7 @@ export async function handleVama(req,env=process.env,deliver=fetch){
  if(++limit.n>6)return result(429)
  let answers,images
  try{({answers,images}=await parse(req))}catch{return result(400)}
+ if(answers && typeof answers==='object' && !Array.isArray(answers))answers={estiloLibre:'',tonos:[],...answers}
  if(!answers||!Object.keys(campos).every(k=>valid(k,answers[k]))||!Array.isArray(images)||images.length>4)return result(400)
  if(!images.length&&!Object.keys(campos).some(k=>Array.isArray(answers[k])?answers[k].some(x=>x!==null):answers[k].trim()))return result(400)
  const attachments=[]
@@ -56,7 +57,10 @@ export async function handleVama(req,env=process.env,deliver=fetch){
  const text=rows.map(r=>r.label+'\n'+r.v).join('\n\n')+'\n\nImágenes adjuntas · '+images.length
  const id=createHash('sha256').update(text).update(JSON.stringify(attachments)).digest('hex')
  const bars=answers.paletas.map(i=>'<p>'+paletas[i]+'</p><table width="100%" cellspacing="0" cellpadding="0"><tr>'+colores[i].map(c=>'<td height="42" width="20%" bgcolor="'+c+'"></td>').join('')+'</tr></table>').join('')
- const html='<div style="max-width:620px;margin:auto;padding:24px;background:#faf7f3;color:#392833;font:16px/1.5 Arial,sans-serif"><small>NAVAS VISUAL　/　DIRECCIÓN DE MARCA</small><h1 style="font-family:Georgia">Centro VAMA</h1>'+bars+rows.map(r=>'<div style="padding:14px 0;border-bottom:1px solid #ddd5d6"><strong>'+r.label+'</strong><br>'+escapeText(r.v).replaceAll('\n','<br>')+'</div>').join('')+'<p>Imágenes adjuntas · '+images.length+'</p></div>'
+ const selected=answers.tonos.map(i=>tonos[i])
+ if(answers.favorito)selected.push(answers.favorito)
+ const chips=selected.map(c=>'<span style="display:inline-block;margin:4px 8px 4px 0"><span style="display:inline-block;border:1px solid #ddd;width:24px;height:24px;vertical-align:middle;background-color:'+c+'"></span> '+c+'</span>').join('')
+ const html='<div style="max-width:620px;margin:auto;padding:24px;background:#faf7f3;color:#392833;font:16px/1.5 Arial,sans-serif"><small>NAVAS VISUAL　/　DIRECCIÓN DE MARCA</small><h1 style="font-family:Georgia">Centro VAMA</h1>'+bars+(chips?'<p>Tonos elegidos</p>'+chips:'')+rows.map(r=>'<div style="padding:14px 0;border-bottom:1px solid #ddd5d6"><strong>'+r.label+'</strong><br>'+escapeText(r.v).replaceAll('\n','<br>')+'</div>').join('')+'<p>Imágenes adjuntas · '+images.length+'</p></div>'
  try{
   const r=await deliver('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'vama-'+id},body:JSON.stringify({from:env.BRIEF_EMAIL_FROM,to:[env.VAMA_EMAIL_TO],subject:'Centro VAMA · Respuestas de dirección visual',text,html,...(attachments.length?{attachments}:{})}),signal:AbortSignal.timeout(18000)})
   if(r.ok&&(await r.json()).id)return result(200,{accepted:true})
@@ -64,4 +68,5 @@ export async function handleVama(req,env=process.env,deliver=fetch){
  return result(502)
 }
 export default {fetch:req=>handleVama(req)}
+
 
