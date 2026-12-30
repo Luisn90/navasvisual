@@ -1,0 +1,67 @@
+import './_seguro.mjs'
+import {createHash} from 'node:crypto'
+import {campos,resumen,paletas,colores} from '../proyectos/vama-ui/datos.mjs'
+
+const attempts=new Map()
+const result=(status,body={accepted:false})=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
+const escapeText=str=>str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const maxSize=2200000
+
+function valid(k,v){
+ const [,,opt,max]=campos[k]
+ if(typeof opt==='number')return typeof v==='string'&&v.length<=opt&&(k!=='favorito'||!v||/^#[a-f\d]{6}$/i.test(v))
+ if(!Array.isArray(v)||v.length>max)return false
+ if(k==='ejes')return v.length===8&&v.every(x=>x===null||(Number.isInteger(x)&&x>=0&&x<=100))
+ const index=x=>Number.isInteger(x)&&x>=0&&x<opt.length
+ if(k==='cambios')return v.length===6&&v.every(x=>x===null||index(x))
+ return new Set(v).size===v.length&&v.every(index)
+}
+async function parse(req){
+ const chunks=[]
+ let len=0
+ for await(const chunk of req.body){
+  len+=chunk.length
+  if(len>maxSize)throw Error()
+  chunks.push(chunk)
+ }
+ return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+}
+export async function handleVama(req,env=process.env,deliver=fetch){
+ const ready=['RESEND_API_KEY','BRIEF_EMAIL_FROM','VAMA_EMAIL_TO'].every(k=>env[k]?.trim())
+ if(req.method==='GET')return result(ready?200:503,{ready})
+ if(req.method!=='POST')return result(405)
+ if(!ready)return result(503)
+ if(req.headers.get('origin')!==new URL(req.url).origin)return result(403)
+ if(!req.headers.get('content-type')?.startsWith('application/json'))return result(415)
+ if(Number(req.headers.get('content-length'))>maxSize)return result(413)
+ const ip=(req.headers.get('x-vercel-forwarded-for')||req.headers.get('x-real-ip')||'local').split(',')[0]
+ const now=Date.now()
+ for(const [key,v] of attempts)if(v.exp<=now)attempts.delete(key)
+ if(attempts.size>10000)return result(429)
+ const limit=attempts.get(ip)||{exp:now+600000,n:0}
+ attempts.set(ip,limit)
+ if(++limit.n>6)return result(429)
+ let answers,images
+ try{({answers,images}=await parse(req))}catch{return result(400)}
+ if(!answers||!Object.keys(campos).every(k=>valid(k,answers[k]))||!Array.isArray(images)||images.length>4)return result(400)
+ if(!images.length&&!Object.keys(campos).some(k=>Array.isArray(answers[k])?answers[k].some(x=>x!==null):answers[k].trim()))return result(400)
+ const attachments=[]
+ for(const img of images){
+  if(typeof img!=='string'||img.length>500000||!/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(img))return result(400)
+  const content=img.split(',')[1],b=Buffer.from(content,'base64')
+  if(b.length<100||b[0]!==255||b[1]!==216||b[2]!==255||b.at(-2)!==255||b.at(-1)!==217)return result(400)
+  attachments.push({filename:'vama-referencia-'+(attachments.length+1)+'.jpg',content,content_type:'image/jpeg'})
+ }
+ const rows=resumen(answers)
+ const text=rows.map(r=>r.label+'\n'+r.v).join('\n\n')+'\n\nImágenes adjuntas · '+images.length
+ const id=createHash('sha256').update(text).update(JSON.stringify(attachments)).digest('hex')
+ const bars=answers.paletas.map(i=>'<p>'+paletas[i]+'</p><table width="100%" cellspacing="0" cellpadding="0"><tr>'+colores[i].map(c=>'<td height="42" width="20%" bgcolor="'+c+'"></td>').join('')+'</tr></table>').join('')
+ const html='<div style="max-width:620px;margin:auto;padding:24px;background:#faf7f3;color:#392833;font:16px/1.5 Arial,sans-serif"><small>NAVAS VISUAL　/　DIRECCIÓN DE MARCA</small><h1 style="font-family:Georgia">Centro VAMA</h1>'+bars+rows.map(r=>'<div style="padding:14px 0;border-bottom:1px solid #ddd5d6"><strong>'+r.label+'</strong><br>'+escapeText(r.v).replaceAll('\n','<br>')+'</div>').join('')+'<p>Imágenes adjuntas · '+images.length+'</p></div>'
+ try{
+  const r=await deliver('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'vama-'+id},body:JSON.stringify({from:env.BRIEF_EMAIL_FROM,to:[env.VAMA_EMAIL_TO],subject:'Centro VAMA · Respuestas de dirección visual',text,html,...(attachments.length?{attachments}:{})}),signal:AbortSignal.timeout(18000)})
+  if(r.ok&&(await r.json()).id)return result(200,{accepted:true})
+ }catch{}
+ return result(502)
+}
+export default {fetch:req=>handleVama(req)}
+
