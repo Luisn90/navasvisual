@@ -1,8 +1,8 @@
 import {rasgos,ejes,estilos,paletas,colores,fuentes,logos,simbolos,materiales,fotos,marcas,partes,cambios,libertad,campos,resumen} from './datos.mjs'
-const $=id=>document.getElementById(id),page=$('page'), next=$('next'), modal=$('modal')
+const $=id=>document.getElementById(id),page=$('page'), next=$('next')
 const key='nv.vama.1', titles=['','La esencia','Personalidad','Equilibrio','Dirección artística','Paleta de color','Tipografía y logo','Universo visual','Las marcas','Identidad actual','Referencias','Tu resumen','Enviado']
-const headings=['','¿Qué significa VAMA para ti?','¿Cómo se siente VAMA?','Encuentra tu equilibrio','¿Qué estilo te representa?','Elige tus colores','¿Cómo se escribe VAMA?','Elige los detalles','¿Cómo se relacionan las marcas?','¿Qué te gustaría conservar?','Tu toque personal','Tu dirección visual','Gracias, Ángela']
-const tips=['','Cuéntanos en una o dos frases de dónde viene el nombre o qué te gustaría transmitir.','Elige hasta cinco palabras que quieras que recuerde quien descubra el centro.','Mueve cada punto hacia el estilo que prefieras. Puedes dejar sin tocar los que quieras decidir más adelante.','Elige hasta dos ambientes. Imagina cómo te gustaría que se sintiera alguien al entrar en tu web.','Elige hasta dos paletas. La primera que marques se aplicará a tu tablero.','Prueba hasta dos familias tipográficas. La primera se aplicará al tablero.','Elige hasta cinco símbolos. También puedes dejar que la tipografía sea la protagonista.','Compara el centro, la marca personal de Ángela y un programa. Elige la relación visual que prefieras.','Para cada elemento, decide qué quieres mantener y qué podemos explorar.','Puedes compartir referencias y dejarnos una última indicación antes de revisar tu selección.','Revisa tus elecciones. El tablero es una referencia de estilo y podremos afinar cada detalle durante el diseño.','Tus respuestas se han enviado a Navas Visual. Puedes guardar una copia de tu selección.']
+const headings=['','¿Qué significa VAMA para ti?','¿Cómo se siente VAMA?','Encuentra tu equilibrio','¿Qué estilo te representa?','Elige tus colores','¿Qué tipografías te gustan?','Elige los detalles','¿Cómo se relacionan las marcas?','¿Qué te gustaría conservar?','Tu toque personal','Tus respuestas','Gracias, Ángela']
+const tips=['','Cuéntanos en una o dos frases de dónde viene el nombre o qué te gustaría transmitir.','Elige hasta cinco palabras que quieras que recuerde quien descubra el centro.','Mueve cada punto hacia el estilo que prefieras. Puedes dejar sin tocar los que quieras decidir más adelante.','Elige hasta dos grupos de imágenes que transmitan la sensación que buscas.','Selecciona hasta dos paletas. También puedes añadir un color concreto o indicar qué tonos prefieres evitar.','Compara las mismas letras en distintas fuentes y elige hasta dos opciones.','Elige hasta cinco símbolos. También puedes dejar que la tipografía sea la protagonista.','¿Cuánto deberían parecerse Centro VAMA, tu marca personal y los programas?','Para cada elemento, decide qué quieres mantener y qué podemos explorar.','Puedes compartir referencias y dejarnos una última indicación antes de revisar tu selección.','Abre cada apartado para revisar o editar tus respuestas antes de enviarlas.','Tus respuestas se han enviado a Navas Visual. Puedes guardar una copia de tu selección.']
 let s=Object.fromEntries(Object.entries(campos).map(([k,[,,opt]])=>[k,Array.isArray(opt)?[]:'']))
 s.ejes=Array(8).fill(null);s.cambios=Array(6).fill(null)
 let step=0,last=0,files=[],saved=true,busy=false,timer
@@ -39,16 +39,7 @@ rotate(12,'<ellipse cx="50" cy="50" rx="22" ry="42"/>'),
 return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'+paths[i]+'</svg>'
 }
 const mats=[0,3,5,4,2,1], photos=[6,7,8,1], palPics=[0,3,1,2,5,2,8,4], assoc=[0,2,5,1,7,4], sign=[11,12,9,4,1,13]
-function board(){
-const theme=s.estilos[0]??1,pi=s.paletas[0]??assoc[theme], c=colores[pi].slice(),face=fuentes[s.fuentes[0]??0],photo=photos[s.fotos[0]]??[6,7,2,3,8,5][theme],material=mats[s.materiales[0]]??theme
-if(s.favorito)c[2]=s.favorito
-let sym=s.simbolos[0]??sign[s.logos[0]]??2
-if(s.logos[0]===0)sym=11
-const mark=sym===11?'':icon(sym)
-return '<div class="board" style="--face:&quot;'+face+'&quot;;'+c.map((color,i)=>'--c'+i+':'+color).join(';')+'"><div class="idCard"><div class="lockup">'+mark+'<small>CENTRO</small>VAMA</div>'+pic(photo)+'</div><div class="swatches">'+c.map(x=>'<b style="background:'+x+'" title="'+x+'"></b>').join('')+'</div><div class="strip">'+pic(material)+pic(s.estilos[1]??(theme===material?(theme+1)%6:theme))+pic(photos[s.fotos[1]]??mats[s.materiales[1]]??(photo===7?6:7))+'</div><div class="mocks"><div class="web"><small>CENTRO VAMA　　☰</small>Un espacio<br>para crecer<b>Explorar →</b></div><div class="coverMini">'+pic(theme)+'<span>Método<br>Nympha</span></div><div class="social">'+(mark||'V')+'<small>ÁNGELA VAZI</small></div></div><div class="capt">'+paletas[pi]+' · '+face+'<br>'+ (s.rasgos.length?s.rasgos.map(i=>rasgos[i]).join(' · '):'Composición de ejemplo')+'</div></div>'
-}
 function refresh(){
- $('board').innerHTML='<div class="boardTop"><span class="mini">Tu tablero</span><button data-open>Ampliar ↗</button></div>'+board()
  document.querySelectorAll('[data-k]').forEach(el=>{let yes=s[el.dataset.k].includes(+el.dataset.i);el.classList.toggle('on',yes);el.setAttribute('aria-pressed',yes)})
  document.querySelectorAll('[data-count]').forEach(el=>{let k=el.dataset.count;el.textContent=s[k].length+' / '+campos[k][3]})
 }
@@ -64,18 +55,18 @@ switch(step){
 case 1:return field('esencia','Para mí, VAMA representa…',true)+'<small class="muted">Opcional · Puedes volver más tarde. El borrador se guarda en este navegador.</small>'
 case 2:return subtitle('Mis palabras','rasgos')+group('rasgos')
 case 3:return ejes.map((pair,i)=>{let [a,b]=pair.split(' / ');return '<label class="scale"><div>'+a+'<output id="out'+i+'">'+level(s.ejes[i])+'</output>'+b+'</div><input aria-label="'+pair+'" data-axis="'+i+'" type="range" min="0" max="100" step="5" value="'+(s.ejes[i]??50)+'"></label>'}).join('')
-case 4:return group('estilos',(i,v)=>'<span class="collage">'+pic(i)+pic([6,7,0,1,8,4][i])+'<span class="mood" style="font-family:'+fuentes[[1,0,4,6,2,3][i]]+';color:'+colores[assoc[i]][0]+';background:'+colores[assoc[i]][4]+'">VAMA</span></span>'+swatch(assoc[i])+label(v),2,true)+subtitle('¿Qué estilos descartarías?')+group('descartar')
+case 4:return group('estilos',(i,v)=>'<span class="collage">'+pic(i)+pic([6,7,0,1,8,4][i])+'<span class="detail">'+pic([4,5,6,0,2,1][i])+'</span></span>'+swatch(assoc[i])+label(v),3,true)+subtitle('¿Qué estilos descartarías?')+group('descartar')
 case 5:return group('paletas',(i,v)=>'<span class="pal">'+pic(palPics[i])+swatch(i)+'</span>'+label(v),2,true)+'<div class="custom"><label for="color">Añadir un color propio</label><input id="color" type="color" value="'+(s.favorito||'#975976')+'"><button id="removeColor" class="plain">'+(s.favorito?s.favorito+' ×':'')+'</button></div>'+field('evitar','Tonos que prefieres evitar')
-case 6:return group('fuentes',(i,v)=>'<span class="specimen" style="font-family:'+v+'"><b>VAMA</b>El arte de conocerte.</span>'+label(v),2)+subtitle('Estilo del logotipo','logos')+group('logos',(i,v)=>'<span class="sign">'+(i?icon(sign[i]):'<span style="font:26px Italiana">VAMA</span>')+'</span>'+label(v))
+case 6:return group('fuentes',(i,v)=>'<span class="specimen" style="font-family:'+v+'"><b>Aa Bb</b>El arte de crear.</span>'+label(v),2)+subtitle('Estilo del logotipo','logos')+group('logos',(i,v)=>'<span class="sign">'+(i?icon(sign[i]):'<span style="font:26px Italiana">Abc</span>')+'</span>'+label(v))
 case 7:return group('simbolos',(i,v)=>'<span class="symbol">'+icon(i)+'</span>'+label(v),4)+field('otros','¿Hay algún elemento con un significado especial?')+subtitle('Materiales y texturas','materiales')+group('materiales',(i,v)=>pic(mats[i])+label(v))+subtitle('Fotografía','fotos')+group('fotos',(i,v)=>pic(photos[i])+label(v),2)
-case 8:return group('marcas',(i,v)=>'<span class="family">'+['VAMA','Ángela Vazi','Nympha'].map((name,j)=>'<b style="font-family:'+fuentes[i===2?[6,0,4][j]:0]+';background:'+colores[i?[7,0,5][j]:7][i===2&&j===2?4:1]+';color:'+colores[i?[7,0,5][j]:7][i===2&&j===2?0:4]+'">'+name+'</b>').join('')+'</span>'+label(v)+'<span class="desc">'+['Una misma paleta y tipografía para todas.','Una base común, con un color o símbolo propio para cada una.','Cada marca tiene su propio lenguaje visual.'][i]+'</span>',1)
+case 8:return group('marcas',(i,v)=>label(v)+'<span class="desc">'+['Una misma paleta y tipografía para todas.','Una base común, con un color o símbolo propio para cada una.','Cada marca tiene su propio lenguaje visual.'][i]+'</span>',1)
 case 9:return partes.map((v,i)=>'<label class="row"><span>'+v+'</span><select data-part="'+i+'"><option value="">Sin definir</option>'+cambios.map((op,j)=>'<option value="'+j+'" '+(s.cambios[i]===j?'selected':'')+'>'+op+'</option>').join('')+'</select></label>').join('')+'<p class="hint">Estas preferencias orientan la propuesta. Cualquier cambio de alcance se acordará por separado.</p>'
 case 10:return subtitle('Imágenes de inspiración')+'<label class="upload">＋ Añadir imágenes<span class="hint">Hasta 4 imágenes JPG, PNG o WebP · 12 MB por imagen</span><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="uploads">'+fileList()+'</div>'+field('enlaces','Enlaces de Pinterest, Instagram o webs',true)+field('notas','Qué te gusta, qué evitarías o qué nos queda por saber…',true)+subtitle('¿Cuánta libertad creativa nos das?')+group('libertad')
-default:return '<div id="reviewboard">'+board()+'</div>'+[1,2,3,4,5,6,7,8,9,10].map(i=>'<details><summary>'+String(i).padStart(2,'0')+'　'+titles[i]+'</summary><dl>'+resumen(s).filter(item=>item.step===i).map(({label,v})=>'<dt>'+label+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+(i===10?fileList(false):'')+(step===11?'<button class="edit" data-go="'+i+'">Editar</button>':'')+'</details>').join('')+'<button id="print" class="plain edit">Guardar como PDF</button>'+(step===11?'<p class="hint">Al enviar, compartirás tu selección'+(files.length?' y '+files.length+(files.length===1?' imagen':' imágenes'):'')+' con Navas Visual por correo. Adjunta solo material que tengas permiso de compartir.</p><div role="alert" id="error"></div>':'')
+default:return [1,2,3,4,5,6,7,8,9,10].map(i=>'<details><summary>'+String(i).padStart(2,'0')+'　'+titles[i]+'</summary><dl>'+resumen(s).filter(item=>item.step===i).map(({label,v})=>'<dt>'+label+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+(i===10?fileList(false):'')+(step===11?'<button class="edit" data-go="'+i+'">Editar</button>':'')+'</details>').join('')+'<button id="print" class="plain edit">Guardar como PDF</button>'+(step===11?'<p class="hint">Al enviar, compartirás tu selección'+(files.length?' y '+files.length+(files.length===1?' imagen':' imágenes'):'')+' con Navas Visual por correo. Adjunta solo material que tengas permiso de compartir.</p><div role="alert" id="error"></div>':'')
 }}
 function level(v){return v===null?'Sin definir':v===50?'Equilibrio':v+' / 100'}
 function render(n){
- step=n;document.body.classList.toggle('intro',!step);$('welcome').hidden=!!step;$('wizard').hidden=!step;$('preview').hidden=!step;$('toast').hidden=true
+ step=n;document.body.classList.toggle('intro',!step);$('welcome').hidden=!!step;$('wizard').hidden=!step;$('toast').hidden=true
  window.scrollTo(0,0);if(!step){$('start').innerHTML='Continuar <span>⟶</span>';$('reset').hidden=false;return}
  $('phase').innerHTML='<span>'+titles[n]+'</span><span>'+(n<=10?String(n).padStart(2,'0')+' / 10':n===11?'Revisión':'✓')+'</span>'
  $('track').innerHTML=Array.from({length:10},(_,i)=>'<button aria-label="Ir a '+titles[i+1]+'" data-go="'+(i+1)+'" class="'+(i+1<n?'done':i+1===n?'now':'')+'" '+(n===12?'disabled':'')+'></button>').join('')
@@ -86,19 +77,16 @@ function render(n){
  next.innerHTML=(n===12?'Guardar copia':n===11?'Enviar a Navas Visual':n===10?'Revisar':'Continuar')+' <span>⟶</span>'
  refresh();save()
 }
-function open(){ $('enlarged').innerHTML=board();modal.showModal()}
-$('close').onclick=()=>modal.close();$('preview').onclick=open
 $('start').onclick=()=>render(last||1)
 $('back').onclick=()=>render(step-1)
 $('reset').onclick=()=>{if(confirm('¿Borrar el borrador de este dispositivo?')){try{localStorage.removeItem(key)}catch{}location.reload()}}
-function printBoard(){document.querySelectorAll('details').forEach(el=>el.open=true);window.print()}
-next.onclick=()=>step===12?printBoard():step===11?send():render(step+1)
+function printAnswers(){document.querySelectorAll('details').forEach(el=>el.open=true);window.print()}
+next.onclick=()=>step===12?printAnswers():step===11?send():render(step+1)
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||busy)return
  const {k,i,go,remove}=b.dataset
  if(go)return render(+go)
- if('open' in b.dataset)return open()
- if(b.id==='print')return printBoard()
+ if(b.id==='print')return printAnswers()
  if(b.id==='removeColor'){s.favorito='';b.textContent='';$('color').value='#975976'}
  else if(remove!==undefined){files.splice(+remove,1);$('uploads').innerHTML=fileList()}
  else if(k){
@@ -150,3 +138,4 @@ async function send(){
  lock(false);render(12)
  }catch(e){lock(false);next.textContent='Reintentar envío';$('error').textContent=e.message==='429'?'Espera unos minutos antes de intentarlo de nuevo.':'No se pudo confirmar el envío. Conservamos tus respuestas para que vuelvas a intentarlo. También puedes guardar una copia en PDF.';toast($('error').textContent)}
 }
+
