@@ -1,4 +1,5 @@
-import {rasgos,ejes,estilos,paletas,colores,fuentes,logos,simbolos,materiales,fotos,libertad,campos} from './datos.mjs?v=6'
+import {makeBoard,loadImage,encodeJPEG,tiles,refs,assoc,sheetURL} from './lamina.mjs?v=7'
+import {rasgos,ejes,estilos,paletas,colores,fuentes,logos,simbolos,materiales,fotos,libertad,campos} from './datos.mjs?v=7'
 const $=id=>document.getElementById(id),page=$('page'), next=$('next')
 const key='nv.vama.1', titles=['','La esencia','Personalidad','Equilibrio','Dirección artística','Paleta de color','Tipografía y logo','Universo visual','Referencias','Enviado']
 const total=titles.length-2, sent=total+1
@@ -7,6 +8,7 @@ const headings=['','¿Qué significa VAMA para ti?','¿Cómo se siente VAMA?','E
 const tips=['','Cuéntanos en una o dos frases de dónde viene el nombre o qué te gustaría transmitir.','Elige hasta cinco palabras que quieras que recuerde quien descubra el centro.','Mueve cada punto hacia el estilo que prefieras. Puedes dejar sin tocar los que quieras decidir más adelante.','Elige hasta tres estilos. Si tienes otra idea, puedes describirla con tus palabras.','Toca los colores que te gusten o el nombre de una paleta para elegirla completa. Puedes combinar tantas opciones como quieras.','Elige hasta cuatro tipografías y tres estilos de logotipo.','Elige hasta cinco símbolos. Más abajo encontrarás texturas y estilos de fotografía.','Puedes añadir imágenes, enlaces y cualquier detalle que quieras que tengamos en cuenta.','Navas Visual recibió tu selección. Ya puedes cerrar esta página.']
 let s=Object.fromEntries(Object.entries(campos).map(([k,[,,opt]])=>[k,Array.isArray(opt)?[]:'']))
 s.ejes=Array(8).fill(null)
+let uploadErrors=[]
 let step=0,last=0,files=[],saved=true,busy=false,timer
 try{const draft=JSON.parse(localStorage.getItem(key));if(draft){
  // Los pasos 1 a 7 no cambiaron. Los borradores posteriores continúan en Referencias.
@@ -23,21 +25,14 @@ function save(){
  $('save').textContent=saved?'Guardado en este dispositivo':'Solo en esta sesión'
 }
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-const sheets=['atlas','referencias','rituales','simbolos-a','simbolos-b','firmas','materia']
-const pic=i=>'<span aria-hidden="true" class="pic" style="background-image:url(/proyectos/vama-ui/'+sheets[Math.floor(i/9)]+'.webp);--x:'+i%3*50+'%;--y:'+Math.floor(i%9/3)*50+'%"></span>'
+const pic=i=>'<span aria-hidden="true" class="pic" style="background-image:url('+sheetURL(i)+');--x:'+i%3*50+'%;--y:'+Math.floor(i%9/3)*50+'%"></span>'
 const swatch=i=>'<span class="swatches" aria-hidden="true">'+colores[i].map(c=>'<b style="background:'+c+'" title="'+c+'"></b>').join('')+'</span>'
-const photos=[6,7,8,1,20,18,24,26,22]
-const assoc=[0,25,5,1,6,4,8,9,10,11,12,13,14,15,16,20,21,22,23,24,26]
-const refs=[[4,54,29],[24,32,26],[2,62,40],[3,30,20],[22,8,57],[5,37,1],[9,27,0],[10,16,11],[11,8,4],[12,31,17],[13,5,1],[14,2,17],[15,9,16],[16,8,15],[17,60,12],[19,29,0],[20,34,26],[21,44,60],[18,40,58],[23,41,7],[25,36,61]]
 const featured=[18,15,16,17,19,20,1,3,0,2,4,5],moreStyles=[9,14,6,10,11,12,13,8,7]
 const paletteOrder=[23,20,21,22,24,25,26,0,1,11,3,5,2,4,6,7,8,10,16,18,19,12,13,14,15,17]
 const typeOrder=[17,16,7,18,19,0,6,13,1,2,8,12,9,14,3,4,5,10,11,15]
 const visual={
  estilos:i=>'<span class="collage">'+refs[i].map(pic).join('')+'</span>'+swatch(assoc[i]),
- logos:i=>pic(45+i),
- simbolos:i=>pic(i<11?27+i:26+i),
- materiales:i=>pic(54+i),
- fotos:i=>pic(photos[i])
+ ...Object.fromEntries(Object.entries(tiles).map(([k,tile])=>[k,i=>pic(tile(i))]))
 }
 const expand='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m4 0h5v-5"/></svg>'
 function inspect(k,i){
@@ -95,7 +90,7 @@ case 7:return shortcuts([['simbolos','Símbolos'],['materiales','Texturas'],['fo
  group('simbolos',null,3,[7,12,14,6,15,1,13,5,9,3,4,0,2,10,8,16,17,18])+
  field('otros','¿Hay algún elemento con un significado especial?')+
  subtitle('Materiales y texturas','materiales')+group('materiales')+subtitle('Fotografía','fotos')+group('fotos')
-case 8:return subtitle('Imágenes de inspiración')+'<label class="upload">＋ Añadir imágenes<span class="hint">Hasta 4 imágenes JPG, PNG o WebP · 12 MB por imagen</span><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="uploads">'+fileList()+'</div>'+field('enlaces','Enlaces de Pinterest, Instagram o webs',true)+field('notas','Qué te gusta, qué evitarías o qué nos queda por saber…',true)+subtitle('¿Cuánta libertad creativa nos das?')+group('libertad')+
+case 8:return subtitle('Imágenes de inspiración')+'<label class="upload">＋ Añadir imágenes<span class="hint">Hasta 4 imágenes JPG, PNG o WebP · 12 MB por imagen</span><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="uploads" aria-live="polite">'+fileList()+'</div>'+field('enlaces','Enlaces de Pinterest, Instagram o webs',true)+field('notas','Qué te gusta, qué evitarías o qué nos queda por saber…',true)+subtitle('¿Cuánta libertad creativa nos das?')+group('libertad')+
  '<p class="sendNote">Al enviar, compartirás tu selección y las imágenes adjuntas con Navas Visual por correo. Añade solo imágenes que tengas permiso de compartir.</p><div role="alert" id="error"></div>'
 default:return ''
 }}
@@ -128,6 +123,7 @@ document.addEventListener('click',e=>{
  if(go)return render(+go)
  if(b.dataset.removeTone!==undefined){s.tonos=s.tonos.filter(i=>i!==Number(b.dataset.removeTone))}
  else if(b.id==='removeColor'){s.favorito='';b.textContent='';$('color').value='#975976'}
+ else if(b.id==='skipErrors'){uploadErrors=[];$('uploads').innerHTML=fileList()}
  else if(remove!==undefined){files.splice(+remove,1);$('uploads').innerHTML=fileList()}
  else if(k){
  let list=s[k],idx=+i,max=campos[k][3]
@@ -149,31 +145,67 @@ page.oninput=e=>{
  else return
  save()
 }
-function fileList(){return files.map((f,i)=>'<div class="row file"><img alt="" src="'+f.data+'"><span>'+esc(f.name)+'</span>'+'<button class="plain" data-remove="'+i+'">Quitar</button></div>').join('')}
-function lock(state){busy=state;document.querySelectorAll('#wizard button,#wizard input,#wizard textarea,#wizard select').forEach(el=>el.disabled=state)}
+function fileList(){
+ const rows=files.map((f,i)=>'<div class="row file"><img alt="" src="'+f.data+'"><span>'+esc(f.name)+'</span><button class="plain" data-remove="'+i+'">Quitar</button></div>').join('')
+ const failed=uploadErrors.length?'<div role="alert"><p>No se añadieron '+uploadErrors.map(esc).join(', ')+'. Vuelve a elegir los archivos o continúa sin ellos.</p><button class="plain" id="skipErrors">Continuar sin estos archivos</button></div>':''
+ return (files.length?'<p>Imágenes listas para enviar · '+files.length+' / 4</p>':'')+rows+failed
+}
+function lock(state){busy=state;document.querySelectorAll('#wizard button,#wizard input,#wizard textarea').forEach(el=>el.disabled=state)}
+async function prepare(f){
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>12*1024*1024)throw Error('formato o tamaño')
+ let image
+ if(typeof createImageBitmap==='function'){
+  try{image=await createImageBitmap(f)}catch{}
+ }
+ if(!image){
+  const url=URL.createObjectURL(f)
+  try{image=await loadImage(url)}finally{URL.revokeObjectURL(url)}
+ }
+ const can=document.createElement('canvas')
+ try{
+  const r=Math.min(1,1440/Math.max(image.width,image.height))
+  can.width=Math.max(1,Math.round(image.width*r));can.height=Math.max(1,Math.round(image.height*r))
+  const ctx=can.getContext('2d')
+  ctx.fillStyle='white';ctx.fillRect(0,0,can.width,can.height)
+  ctx.drawImage(image,0,0,can.width,can.height)
+  return encodeJPEG(can,500000)
+ }finally{image.close?.();can.width=1}
+}
 page.onchange=async e=>{
- if(e.target.id!=='files')return
- lock(true)
- try{for(const f of e.target.files){
- if(files.length>=4){toast('El máximo es de cuatro imágenes.');break}
- if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>12*1024*1024){toast('Elige una imagen JPG, PNG o WebP de hasta 12 MB.');continue}
- const img=await createImageBitmap(f),can=document.createElement('canvas'),r=Math.min(1,1440/Math.max(img.width,img.height))
- can.width=Math.max(1,img.width*r);can.height=Math.max(1,img.height*r)
- const ctx=can.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,can.width,can.height);ctx.drawImage(img,0,0,can.width,can.height);img.close()
- let q=.88,data
- do{data=can.toDataURL('image/jpeg',q);q-=.11}while(data.length>500000&&q>.2)
- if(data.length>500000){toast('Esta imagen es demasiado grande. Prueba otra.');continue}
- files.push({name:f.name.slice(-100),data});save();$('uploads').innerHTML=fileList()
- }}catch{toast('No pudimos abrir una imagen. Prueba otra.')}finally{lock(false);e.target.value=''}
+ if(e.target.id!=='files'||busy)return
+ const selected=Array.from(e.target.files)
+ if(!selected.length)return
+ lock(true);next.textContent='Preparando imágenes…'
+ try{
+  for(const f of selected){
+   const name=f.name.slice(-100)
+   uploadErrors=uploadErrors.filter(v=>v!==name)
+   if(files.length>=4){uploadErrors.push(name);continue}
+   try{files.push({name,data:await prepare(f)});save()}
+   catch{uploadErrors.push(name)}
+  }
+ }finally{
+  lock(false);e.target.value='';$('uploads').innerHTML=fileList()
+  next.innerHTML='Enviar a Navas Visual <span>⟶</span>'
+ }
 }
 async function send(){
  if(busy)return
+ if(uploadErrors.length){$('uploads').scrollIntoView({block:'center'});return toast('Revisa las imágenes que no se pudieron añadir.')}
  if(!Object.values(s).some(v=>Array.isArray(v)?v.some(n=>n!==null):v.trim())&&!files.length)return toast('Elige al menos una opción antes de enviar.')
- lock(true);next.textContent='Enviando…';$('error').textContent=''
+ lock(true);next.textContent='Preparando envío…';$('error').textContent=''
  try{
- const r=await fetch('/api/vama',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:s,images:files.map(f=>f.data)}),signal:AbortSignal.timeout(30000)})
- if(!r.ok||!(await r.json()).accepted)throw Error(String(r.status))
- try{localStorage.removeItem(key)}catch{}
- lock(false);render(sent)
- }catch(e){lock(false);next.textContent='Reintentar envío';$('error').textContent=e.message==='429'?'Espera unos minutos antes de intentarlo de nuevo.':'No se pudo confirmar el envío. Tu selección sigue aquí. Vuelve a intentarlo.';toast($('error').textContent)}
+  const board=await makeBoard(s,files)
+  next.textContent='Enviando…'
+  const r=await fetch('/api/vama',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:s,images:files.map(f=>f.data),board}),signal:AbortSignal.timeout(30000)})
+  if(!r.ok)throw Error(String(r.status))
+  const ack=await r.json()
+  if(!ack.accepted||ack.uploads!==files.length||ack.board!==!!board?.full)throw Error('confirmación')
+  try{localStorage.removeItem(key)}catch{}
+  lock(false);render(sent)
+ }catch(e){
+  lock(false);next.textContent='Reintentar envío'
+  $('error').textContent=e.message==='429'?'Espera unos minutos antes de intentarlo de nuevo.':e.message==='imagen'?'No se pudo preparar una imagen. Revisa tu conexión y vuelve a intentarlo.':'No se pudo confirmar el envío. Tu selección sigue aquí. Vuelve a intentarlo.'
+  toast($('error').textContent)
+ }
 }
