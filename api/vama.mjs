@@ -1,6 +1,6 @@
 import './_seguro.mjs'
 import {createHash} from 'node:crypto'
-import {campos,resumen,paletas,colores,tonos} from '../proyectos/vama-ui/datos.mjs'
+import {campos,resumen,paletas,colores,tonos,razones,withoutImage} from '../proyectos/vama-ui/datos.mjs'
 
 const attempts=new Map()
 const result=(status,body={accepted:false})=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
@@ -47,11 +47,18 @@ export async function handleVama(req,env=process.env,deliver=fetch){
  const limit=attempts.get(ip)||{exp:now+600000,n:0}
  attempts.set(ip,limit)
  if(++limit.n>6)return result(429)
- let answers,images,board
- try{({answers,images,board}=await parse(req))}catch{return result(400)}
- if(answers && typeof answers==='object' && !Array.isArray(answers))answers={estiloLibre:'',tonos:[],...answers}
+ let answers,images,board,notes
+ try{({answers,images,board,notes={}}=await parse(req))}catch{return result(400)}
+ if(answers && typeof answers==='object' && !Array.isArray(answers))answers={estiloLibre:'',tonos:[],emociones:[],publico:[],percepcion:[],otroPublico:'',mundos:[],presencia:[],ilustracion:[],rechazos:[],vetos:[],limites:'',distintas:'',...answers}
  if(!answers||!Object.keys(campos).every(k=>valid(k,answers[k]))||!Array.isArray(images)||images.length>4)return result(400)
  if(!images.length&&!Object.keys(campos).some(k=>Array.isArray(answers[k])?answers[k].some(x=>x!==null):answers[k].trim()))return result(400)
+ if(!notes||typeof notes!=='object'||Array.isArray(notes)||Object.keys(notes).length>42)return result(400)
+ for(const [key,values] of Object.entries(notes)){
+  if(!/^(emociones|publico|percepcion|estilos|mundos|presencia|fuentes|logos|simbolos|ilustracion|materiales|fotos|upload):([0-9]|[1-9][0-9])$/.test(key))return result(400)
+  const [k,j]=key.split(':'),i=Number(j)
+  if(k==='upload'?i>=images.length:!answers[k].includes(i)||withoutImage(k,i))return result(400)
+  if(!Array.isArray(values)||values.length>razones.length||!values.every(n=>Number.isInteger(n)&&n>=0&&n<razones.length)||new Set(values).size!==values.length)return result(400)
+ }
  const attachments=[]
  for(const img of images){
   const content=jpeg(img,500000)
@@ -68,7 +75,7 @@ export async function handleVama(req,env=process.env,deliver=fetch){
   gallery='<img src="cid:vama-vista" alt="Referencias visuales de Centro VAMA" width="572" style="display:block;width:100%;max-width:572px;height:auto;border:0">'
  }
  const counts='Fotos subidas · '+images.length+(board?.full?' · Selección visual adjunta en JPG':'')
- const rows=[{label:'Criterio de diseño de Navas Visual',v:'Centro VAMA define la identidad visual base. Ángela Vazi, los programas, los talleres y los demás servicios comparten esa identidad y se distinguen por sus variantes de color.'},...resumen(answers)]
+ const rows=[{label:'Criterio de diseño de Navas Visual',v:'Centro VAMA define la identidad visual base. Ángela Vazi, los programas, los talleres y los demás servicios comparten esa identidad y se distinguen por sus variantes de color.'},...resumen(answers,notes,images.length)]
  const text=rows.map(r=>r.label+'\n'+r.v).join('\n\n')+'\n\n'+counts
  const id=createHash('sha256').update(text).update(JSON.stringify(attachments)).digest('hex')
  const bars=answers.paletas.map(i=>'<p>'+paletas[i]+'</p><table width="100%" cellspacing="0" cellpadding="0"><tr>'+colores[i].map(c=>'<td height="42" width="20%" bgcolor="'+c+'"></td>').join('')+'</tr></table>').join('')
