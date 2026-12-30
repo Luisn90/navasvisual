@@ -30,7 +30,7 @@ function save(){
  $('save').textContent=saved?'Guardado en este dispositivo':'Solo en esta sesión'
 }
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-const pic=i=>'<span aria-hidden="true" class="pic" style="background-image:url('+sheetURL(i)+');--x:'+i%3*50+'%;--y:'+Math.floor(i%9/3)*50+'%"></span>'
+const pic=i=>'<span aria-hidden="true" class="pic" data-sheet="'+sheetURL(i)+'" style="background-image:url('+sheetURL(i)+');--x:'+i%3*50+'%;--y:'+Math.floor(i%9/3)*50+'%"></span>'
 const swatch=i=>'<span class="swatches" aria-hidden="true">'+colores[i].map(c=>'<b style="background:'+c+'" title="'+c+'"></b>').join('')+'</span>'
 const featured=[18,15,16,17,19,20,1,3,0,2,4,5],moreStyles=[9,14,6,10,11,12,13,8,7]
 const paletteOrder=[23,20,21,22,24,25,26,0,1,11,3,5,2,4,6,7,8,10,16,18,19,12,13,14,15,17]
@@ -156,13 +156,62 @@ case 10:return '<details class="limits" '+(s.rechazos.length||s.vetos.length||s.
 default:return ''
 }}
 function level(v){return v===null?'Sin definir':v===50?'Equilibrio':v+' / 100'}
+// Paginar sin dejar la pantalla en blanco. La navegación sigue siendo inmediata
+// cuando el navegador no admite transiciones o se ha solicitado menos movimiento.
+const reduceMotion=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+let transition
 function render(n){
+ if(n===step)return
+ if(!document.startViewTransition||reduceMotion()||document.hidden)return showStep(n,true)
+ transition?.skipTransition()
+ const change=document.startViewTransition(()=>showStep(n,false))
+ transition=change
+ change.finished.finally(()=>{if(transition===change)transition=undefined})
+}
+const loadedSheets=new Set()
+function revealPictures(){
+ if(typeof Image==='undefined'||!window.matchMedia)return
+ const groups=new Map()
+ for(const picture of page.querySelectorAll('.pic[data-sheet]')){
+  const src=picture.dataset.sheet
+  if(loadedSheets.has(src))continue
+  if(!groups.has(src))groups.set(src,[])
+  groups.get(src).push(picture)
+  picture.classList.add('pending')
+ }
+ for(const [src,pictures] of groups){
+  const image=new Image()
+  const reveal=()=>pictures.forEach(p=>p.classList.remove('pending'))
+  image.onload=()=>{loadedSheets.add(src);reveal()}
+  image.onerror=reveal
+  image.src=src
+ }
+}
+function prepareFonts(){
+ if(!document.fonts?.load||navigator.connection?.saveData)return
+ for(const family of fuentes)document.fonts.load('36px "'+family+'"','Esencia').catch(()=>{})
+}
+function showStep(n,fallback){
+
  step=n;document.body.classList.toggle('intro',!step);$('welcome').hidden=!!step;$('wizard').hidden=!step;$('toast').hidden=true
  window.scrollTo(0,0);if(!step){$('start').innerHTML='Continuar <span>⟶</span>';$('reset').hidden=false;return}
  $('phase').innerHTML='<span>'+titles[n]+'</span><span>'+(n<=total?String(n).padStart(2,'0')+' / '+String(total).padStart(2,'0'):'✓')+'</span>'
  $('track').innerHTML=steps.map((_,i)=>'<button aria-label="Ir a '+titles[i+1]+'" data-go="'+(i+1)+'" class="'+(i+1<n?'done':i+1===n?'now':'')+'" '+(n===sent?'disabled':'')+'></button>').join('')
  page.innerHTML='<h2 tabindex="-1">'+headings[n]+'</h2><p>'+tips[n]+'</p>'+body()
- page.classList.remove('enter');void page.offsetWidth;page.classList.add('enter')
+ page.classList.remove('enter')
+ if(fallback&&!reduceMotion()){void page.offsetWidth;page.classList.add('enter')}
+ revealPictures()
+ if(n===7||n===8)prepareFonts()
+ if(n===8&&document.fonts?.load){
+  for(const tile of page.querySelectorAll('[data-k="fuentes"]')){
+   const sample=tile.querySelector('.specimen'),font='36px "'+fuentes[+tile.dataset.i]+'"'
+   if(document.fonts.check(font,'Esencia'))continue
+   sample.classList.add('pending')
+   const show=()=>sample.classList.remove('pending')
+   document.fonts.load(font,'Esencia').then(show,show)
+   setTimeout(show,1200)
+  }
+ }
  page.querySelector('h2').focus({preventScroll:true})
  $('actions').hidden=n===sent
  next.innerHTML=(n===total?'Enviar a Navas Visual':'Continuar')+' <span>⟶</span>'
