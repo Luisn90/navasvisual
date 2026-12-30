@@ -189,23 +189,9 @@ body:has(#zoom[open]){overflow:hidden}
 .limits{border-top:1px solid var(--rule)}
 .limits summary{font-weight:500}
 .limits summary:after{content:'Opcional';color:var(--soft);float:right;font-size:13px;line-height:28px}
-.levelHint{font-size:15px;margin:0 0 18px}
-.levelStrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.levelStrip button{align-items:center;border-radius:10px}
-.levelStrip .choice:after{display:none}
-.levelStrip button>span:last-child{padding:5px;font-size:14px}
-.levelStrip .choice.on{background:var(--ink);color:white}
-#intensity{width:80%;margin:12px 10% 0}
-.levelEnds,.levelStatus{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft)}
-.levelStatus{margin-top:14px;gap:12px;justify-content:flex-start;min-height:41px}
-.levelStatus strong{color:var(--ink);font-size:17px;font-weight:500}
-.levelStatus .plain{margin-left:auto}
 .file img{flex-shrink:0}
 @media(max-width:620px){
  .why{font-size:12px;padding:9px 7px}
- .levelStrip{gap:4px}
- .levelStrip button{border-radius:7px}
- .levelStatus strong{font-size:15px}
  .limits summary{font-size:16px}
  .limits summary:after{font-size:11px}
  .file{flex-wrap:wrap}

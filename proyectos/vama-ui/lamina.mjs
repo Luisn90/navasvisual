@@ -1,4 +1,4 @@
-import {campos,colores,fuentes,withoutImage,reasonsFor} from './datos.mjs?v=8'
+import {campos,colores,fuentes,withoutImage,reasonsFor} from './datos.mjs?v=10'
 
 export const sheets=['atlas','referencias','rituales','simbolos-a','simbolos-b','firmas','materia','sentir','personas','enfoques','mundos','tecnicas','intensidad']
 export const photos=[6,7,8,1,20,18,24,26,22]
@@ -8,8 +8,6 @@ export const tiles={
  emociones:i=>63+i,
  publico:i=>75+i,
  percepcion:i=>81+i,
- mundos:i=>[90,91,92,93,94,95,88,96,97,89,98,19][i],
- presencia:i=>111+i,
  ilustracion:i=>99+i,
  logos:i=>45+i,
  simbolos:i=>i<11?27+i:26+i,
@@ -42,7 +40,7 @@ export function encodeJPEG(c,max){
 
 // Solo se incluyen las opciones marcadas. Las fotos subidas se envían también por separado.
 export async function makeBoard(s,files,notes={}){
- const labels={emociones:'Emoción',publico:'Público',percepcion:'Percepción',estilos:'Estilo',mundos:'Universo',presencia:'Presencia',fuentes:'Tipografía',logos:'Logotipo',simbolos:'Símbolo',ilustracion:'Ilustración',materiales:'Textura',fotos:'Fotografía'}
+ const labels={emociones:'Emoción',publico:'Público',percepcion:'Percepción',estilos:'Estilo',fuentes:'Tipografía',logos:'Logotipo',simbolos:'Símbolo',ilustracion:'Ilustración',materiales:'Textura',fotos:'Fotografía'}
  const items=[]
  const sources=new Map()
  for(const k of Object.keys(labels))for(const i of s[k]){

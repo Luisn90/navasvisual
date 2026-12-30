@@ -35,8 +35,6 @@ export const razones=['Colores','Composición','Iluminación','Tipografía','Sim
 export const emociones=['Paz y serenidad','Confianza y seguridad','Curiosidad y misterio','Conexión espiritual','Empoderamiento','Transformación','Exclusividad','Libertad','Esperanza','Admiración','Pertenencia','Inspiración']
 export const publico=['Quienes empiezan su camino espiritual','Personas con experiencia espiritual','Terapeutas y profesionales del bienestar','Emprendedores y líderes','Quienes buscan un cambio personal','Quienes buscan formación profesional']
 export const percepcion=['Escuela espiritual','Centro de transformación','Marca de lujo espiritual','Comunidad consciente','Instituto de investigación','Espacio de bienestar','Movimiento espiritual']
-export const mundos=['Celestial','Alquímico','Geometría sagrada','Ancestral','Energético','Botánico','Cósmico','Etéreo','Humanista','Cuántico','Mitológico','Espiritual minimalista']
-export const presencia=['Imperceptible','Sutil','Equilibrada','Evidente','Muy mística']
 export const ilustracion=['Línea fina','Grabado antiguo','Ilustración botánica','Geometría abstracta','Acuarela','Collage editorial','Surrealismo','Formas orgánicas','Ilustración 3D','Arte digital atmosférico','Degradados abstractos','Sin ilustraciones']
 export const rechazos=['Demasiado esotérica','Religiosa','Demasiado femenina','Infantil','Clínica','Parecida a un spa','Muy comercial','Fría o corporativa','Excesivamente lujosa','Clichés espirituales','Exceso de adornos']
 export const vetos=['Símbolos religiosos','Astrología y zodiaco','Ojos y tercer ojo','Serpientes','Chakras','Tarot','Símbolos ancestrales','Figuras humanas','Elementos esotéricos','Ninguna restricción']
@@ -46,12 +44,11 @@ export const campos = {
  publico:['Público prioritario',3,publico,3], percepcion:['Percepción deseada',3,percepcion,2], otroPublico:['Otro público o enfoque',3,220],
  ejes:['Equilibrio',4,ejes,8],
  estilos:['Dirección artística',5,estilos,3], estiloLibre:['Otro estilo',5,800], descartar:['Estilos descartados',5,estilos,estilos.length],
- mundos:['Universo espiritual',6,mundos,3], presencia:['Presencia de la espiritualidad',6,presencia,1],
- paletas:['Paletas',7,paletas,paletas.length], tonos:['Tonos individuales',7,tonos,tonos.length], favorito:['Color personalizado',7,7], evitar:['Colores que evitar',7,180],
- fuentes:['Tipografía',8,fuentes,4], logos:['Tipo de logo',8,logos,3],
- simbolos:['Símbolos',9,simbolos,5], otros:['Otros símbolos',9,220], ilustracion:['Ilustración',9,ilustracion,3], materiales:['Materiales',9,materiales,3], fotos:['Fotografía',9,fotos,2],
- rechazos:['Impresiones que evitar',10,rechazos,rechazos.length], vetos:['Restricciones de simbología',10,vetos,vetos.length], limites:['Otros límites y motivos',10,500],
- enlaces:['Marcas o referencias que admiras y por qué',10,900], distintas:['Marcas de las que quieres diferenciarte y por qué',10,650], notas:['Comentarios',10,1000], libertad:['Libertad creativa',10,libertad,1]
+ paletas:['Paletas',6,paletas,paletas.length], tonos:['Tonos individuales',6,tonos,tonos.length], favorito:['Color personalizado',6,7], evitar:['Colores que evitar',6,180],
+ fuentes:['Tipografía',7,fuentes,4], logos:['Tipo de logo',7,logos,3],
+ simbolos:['Símbolos',8,simbolos,5], otros:['Otros símbolos',8,220], ilustracion:['Ilustración',8,ilustracion,3], materiales:['Materiales',8,materiales,3], fotos:['Fotografía',8,fotos,2],
+ rechazos:['Impresiones que evitar',9,rechazos,rechazos.length], vetos:['Restricciones de simbología',9,vetos,vetos.length], limites:['Otros límites y motivos',9,500],
+ enlaces:['Marcas o referencias que admiras y por qué',9,900], distintas:['Marcas de las que quieres diferenciarte y por qué',9,650], notas:['Comentarios',9,1000], libertad:['Libertad creativa',9,libertad,1]
 }
 export const withoutImage=(k,i)=>(k==='simbolos'||k==='ilustracion')&&i===11
 export const reasonsFor=(notes,k,i)=>(notes[k+':'+i]||[]).map(n=>razones[n]).join(' · ')

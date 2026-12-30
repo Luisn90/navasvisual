@@ -49,12 +49,14 @@ export async function handleVama(req,env=process.env,deliver=fetch){
  if(++limit.n>6)return result(429)
  let answers,images,board,notes
  try{({answers,images,board,notes={}}=await parse(req))}catch{return result(400)}
- if(answers && typeof answers==='object' && !Array.isArray(answers))answers={estiloLibre:'',tonos:[],emociones:[],publico:[],percepcion:[],otroPublico:'',mundos:[],presencia:[],ilustracion:[],rechazos:[],vetos:[],limites:'',distintas:'',...answers}
+ if(answers && typeof answers==='object' && !Array.isArray(answers))answers={estiloLibre:'',tonos:[],emociones:[],publico:[],percepcion:[],otroPublico:'',ilustracion:[],rechazos:[],vetos:[],limites:'',distintas:'',...answers}
  if(!answers||!Object.keys(campos).every(k=>valid(k,answers[k]))||!Array.isArray(images)||images.length>4)return result(400)
  if(!images.length&&!Object.keys(campos).some(k=>Array.isArray(answers[k])?answers[k].some(x=>x!==null):answers[k].trim()))return result(400)
  if(!notes||typeof notes!=='object'||Array.isArray(notes)||Object.keys(notes).length>42)return result(400)
  for(const [key,values] of Object.entries(notes)){
-  if(!/^(emociones|publico|percepcion|estilos|mundos|presencia|fuentes|logos|simbolos|ilustracion|materiales|fotos|upload):([0-9]|[1-9][0-9])$/.test(key))return result(400)
+  // Las pestañas abiertas con la versión anterior aún pueden incluir estas notas.
+  if(/^(mundos|presencia):[0-9]+$/.test(key))continue
+  if(!/^(emociones|publico|percepcion|estilos|fuentes|logos|simbolos|ilustracion|materiales|fotos|upload):([0-9]|[1-9][0-9])$/.test(key))return result(400)
   const [k,j]=key.split(':'),i=Number(j)
   if(k==='upload'?i>=images.length:!answers[k].includes(i)||withoutImage(k,i))return result(400)
   if(!Array.isArray(values)||values.length>razones.length||!values.every(n=>Number.isInteger(n)&&n>=0&&n<razones.length)||new Set(values).size!==values.length)return result(400)
