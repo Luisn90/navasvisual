@@ -1,8 +1,8 @@
-import {rasgos,ejes,estilos,paletas,colores,fuentes,logos,simbolos,materiales,fotos,marcas,partes,cambios,libertad,campos,resumen} from './datos.mjs?v=3'
+import {rasgos,ejes,estilos,paletas,colores,fuentes,logos,simbolos,materiales,fotos,marcas,partes,cambios,libertad,campos,resumen} from './datos.mjs?v=4'
 const $=id=>document.getElementById(id),page=$('page'), next=$('next')
 const key='nv.vama.1', titles=['','La esencia','Personalidad','Equilibrio','Dirección artística','Paleta de color','Tipografía y logo','Universo visual','Las marcas','Identidad actual','Referencias','Tu resumen','Enviado']
-const headings=['','¿Qué significa VAMA para ti?','¿Cómo se siente VAMA?','Encuentra tu equilibrio','¿Qué estilo te representa?','Elige tus colores','¿Qué tipografías te gustan?','Elige los detalles','¿Cómo se relacionan las marcas?','¿Qué te gustaría conservar?','Tu toque personal','Tus respuestas','¡Gracias!']
-const tips=['','Cuéntanos en una o dos frases de dónde viene el nombre o qué te gustaría transmitir.','Elige hasta cinco palabras que quieras que recuerde quien descubra el centro.','Mueve cada punto hacia el estilo que prefieras. Puedes dejar sin tocar los que quieras decidir más adelante.','Elige hasta tres estilos. Si tienes otra idea, puedes describirla con tus palabras.','Toca los colores que te gusten o el nombre de una paleta para elegirla completa. Puedes combinar tantas opciones como quieras.','Elige hasta cuatro fuentes. Más abajo puedes comparar nueve estilos de logotipo.','Elige hasta cinco símbolos. También puedes dejar que la tipografía sea la protagonista.','¿Cuánto deberían parecerse Centro VAMA, tu marca personal y los programas?','Para cada elemento, decide qué quieres mantener y qué podemos explorar.','Puedes compartir referencias y dejarnos una última indicación antes de revisar tu selección.','Abre cada apartado para revisar o editar tus respuestas antes de enviarlas.','Tus respuestas se han enviado a Navas Visual. Puedes guardar una copia de tu selección.']
+const headings=['','¿Qué significa VAMA para ti?','¿Cómo se siente VAMA?','Encuentra tu equilibrio','¿Qué estilo te representa?','Elige tus colores','¿Qué tipografías te gustan?','¿Qué detalles te atraen?','¿Cómo se relacionan las marcas?','¿Qué te gustaría conservar?','Tu toque personal','Tus respuestas','¡Gracias!']
+const tips=['','Cuéntanos en una o dos frases de dónde viene el nombre o qué te gustaría transmitir.','Elige hasta cinco palabras que quieras que recuerde quien descubra el centro.','Mueve cada punto hacia el estilo que prefieras. Puedes dejar sin tocar los que quieras decidir más adelante.','Elige hasta tres estilos. Si tienes otra idea, puedes describirla con tus palabras.','Toca los colores que te gusten o el nombre de una paleta para elegirla completa. Puedes combinar tantas opciones como quieras.','Elige hasta cuatro tipografías y tres estilos de logotipo.','Elige hasta cinco símbolos. Más abajo encontrarás texturas y estilos de fotografía.','¿Cuánto deberían parecerse Centro VAMA, Ángela Vazi y los programas?','Para cada elemento, decide qué quieres mantener y qué podemos explorar.','Puedes compartir referencias y dejarnos una última indicación antes de revisar tu selección.','Abre cada apartado para revisar o editar tus respuestas antes de enviarlas.','Tus respuestas se han enviado a Navas Visual. Puedes guardar una copia de tu selección.']
 let s=Object.fromEntries(Object.entries(campos).map(([k,[,,opt]])=>[k,Array.isArray(opt)?[]:'']))
 s.ejes=Array(8).fill(null);s.cambios=Array(6).fill(null)
 let step=0,last=0,files=[],saved=true,busy=false,timer
@@ -16,31 +16,33 @@ function save(){
  $('save').textContent=saved?'Guardado en este dispositivo':'Solo en esta sesión'
 }
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-const pic=i=>'<span aria-hidden="true" class="pic'+(i>=9?' more':'')+'" style="--x:'+i%3*50+'%;--y:'+Math.floor(i%9/3)*50+'%"></span>'
-const swatch=i=>'<span class="swatches">'+colores[i].map(c=>'<b style="background:'+c+'" title="'+c+'"></b>').join('')+'</span>'
-function icon(i){
-const rotate=(n,shape)=>Array.from({length:n},(_,j)=>'<g transform="rotate('+360*j/n+' 50 50)">'+shape+'</g>').join('')
-const paths=[
-'<path d="M50 48C20 0 1 8 16 42Q20 51 35 53C2 70 28 99 50 58C72 99 98 70 65 53Q80 51 84 42C99 8 80 0 50 48ZM50 66V42M40 30Q50 35 50 46Q50 35 60 30"/>',
-rotate(6,'<circle cx="50" cy="31" r="22"/>'),
-'<path d="M50 5Q52 48 90 50Q52 52 50 95Q48 52 10 50Q48 48 50 5Z"/><path d="M21 21l58 58M21 79l58-58"/>',
-'<circle cx="50" cy="50" r="36"/><path d="M50 14a37 37 0 0 1 0 72A48 48 0 0 0 50 14" fill="currentColor"/>',
-rotate(8,'<ellipse cx="50" cy="31" rx="10" ry="23"/>'),
-rotate(1,Array.from({length:6},(_,j)=>'<path transform="translate(0 '+j*6+')" d="M5 40Q26 13 50 35T95 30"/>').join('')),
-[0,7,14,21].map(t=>'<path d="M'+(15+t)+' 89V47a'+(35-t)+' '+(35-t)+' 0 0 1 '+(70-t*2)+' 0V89"/>').join(''),
-rotate(24,'<path d="M50 7v27"/>'),
-'<path d="M50 83C53 35 27 29 8 15Q12 79 50 83Q88 79 92 15C73 29 47 35 50 83ZM19 40L50 83L81 40M50 83V19"/>',
-rotate(12,'<ellipse cx="50" cy="50" rx="22" ry="42"/>'),
-'<circle cx="50" cy="50" r="41"/>'+[10,23,34].map(n=>'<ellipse cx="50" cy="50" rx="'+n+'" ry="41"/><ellipse cx="50" cy="50" ry="'+n+'" rx="41"/>').join(''),
-'<path d="M16 84L84 16"/><circle cx="50" cy="50" r="41"/>'
-]
-return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'+paths[i]+'</svg>'
+const sheets=['atlas','referencias','rituales','simbolos-a','simbolos-b','firmas','materia']
+const pic=i=>'<span aria-hidden="true" class="pic" style="background-image:url(/proyectos/vama-ui/'+sheets[Math.floor(i/9)]+'.webp);--x:'+i%3*50+'%;--y:'+Math.floor(i%9/3)*50+'%"></span>'
+const swatch=i=>'<span class="swatches" aria-hidden="true">'+colores[i].map(c=>'<b style="background:'+c+'" title="'+c+'"></b>').join('')+'</span>'
+const photos=[6,7,8,1,20,18,24,26,22]
+const assoc=[0,25,5,1,6,4,8,9,10,11,12,13,14,15,16,20,21,22,23,24,26]
+const refs=[[4,54,29],[24,32,26],[2,62,40],[3,30,20],[22,8,57],[5,37,1],[9,27,0],[10,16,11],[11,8,4],[12,31,17],[13,5,1],[14,2,17],[15,9,16],[16,8,15],[17,60,12],[19,29,0],[20,34,26],[21,44,60],[18,40,58],[23,41,7],[25,36,61]]
+const featured=[18,15,16,17,19,20,1,3,0,2,4,5],moreStyles=[9,14,6,10,11,12,13,8,7]
+const paletteOrder=[23,20,21,22,24,25,26,0,1,11,3,5,2,4,6,7,8,10,16,18,19,12,13,14,15,17]
+const typeOrder=[17,16,7,18,19,0,6,13,1,2,8,12,9,14,3,4,5,10,11,15]
+const visual={
+ estilos:i=>'<span class="collage">'+refs[i].map(pic).join('')+'</span>'+swatch(assoc[i]),
+ logos:i=>pic(45+i),
+ simbolos:i=>pic(i<11?27+i:26+i),
+ materiales:i=>pic(54+i),
+ fotos:i=>pic(photos[i])
 }
-const mats=[0,3,5,4,2,1], photos=[6,7,8,1]
-const assoc=[0,2,5,1,7,4,8,9,10,11,12,13,14,15,16]
-const refs=[[0,6,4],[1,7,5],[2,0,6],[3,1,0],[4,8,2],[5,4,1],[9,0,7],[10,16,11],[11,8,4],[12,17,2],[13,5,1],[14,2,17],[15,9,16],[16,8,15],[17,2,12]]
+const expand='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m4 0h5v-5"/></svg>'
+function inspect(k,i){
+ $('art').innerHTML=visual[k](i)
+ $('caption').textContent=campos[k][2][i]
+ $('zoom').showModal()
+}
+$('closeZoom').onclick=()=>$('zoom').close()
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()}
 function paletteGrid(){
- return '<div class="paletteGrid">'+paletas.map((name,i)=>
+ const ordered=paletteOrder.map(i=>[paletas[i],i])
+ return '<div class="paletteGrid">'+ordered.map(([name,i])=>
   '<div class="set" role="group" aria-label="'+name+'"><div class="tones">'+colores[i].map((hex,k)=>
    '<button class="tone" data-k="tonos" data-i="'+(5*i+k)+'" title="'+hex+'" aria-label="Tono '+hex+'" style="background:'+hex+'"></button>').join('')+
   '</div><button class="choice paletteName" data-k="paletas" data-i="'+i+'" aria-label="Paleta '+name+'">'+label(name)+'</button></div>').join('')+'</div>'
@@ -55,27 +57,37 @@ function refresh(){
  document.querySelectorAll('[data-k]').forEach(el=>{let yes=s[el.dataset.k].includes(+el.dataset.i);el.classList.toggle('on',yes);el.setAttribute('aria-pressed',yes)})
  document.querySelectorAll('[data-count]').forEach(el=>{let k=el.dataset.count;el.textContent=s[k].length+' / '+campos[k][3]})
 }
-function group(k,content=null,n=3,wide=false){
+function group(k,content=null,n=3,ids=null){
  const [title,,opts]=campos[k]
- return '<div role="group" aria-label="'+title+'" class="'+(content?'grid'+(wide?' wide':''):'chips')+'" style="--n:'+n+'">'+opts.map((v,i)=>'<button class="choice '+(content?'':'chip')+'" data-k="'+k+'" data-i="'+i+'">'+(content?content(i,v):v)+'</button>').join('')+'</div>'
+ const choices=(ids||opts.map((_,i)=>i)).map(i=>{
+  const v=opts[i],view=visual[k]
+  const tile='<button class="choice '+(content||view?'':'chip')+'" data-k="'+k+'" data-i="'+i+'">'+(view?view(i)+label(v):content?content(i,v):v)+'</button>'
+  return view?'<div class="sample">'+tile+'<button class="expand" data-view="'+k+'" data-ref="'+i+'" aria-label="Ampliar '+v+'">'+expand+'</button></div>':tile
+ })
+ return '<div role="group" aria-label="'+title+'" class="'+(content||visual[k]?'grid':'chips')+'" style="--n:'+n+'">'+choices.join('')+'</div>'
 }
+const shortcuts=names=>'<nav class="jumps" aria-label="Secciones de este paso">'+names.map(([k,t])=>'<button data-jump="'+k+'">'+t+' ↓</button>').join('')+'</nav>'
 const label=v=>'<span class="label">'+v+'</span>'
-const subtitle=(t,k)=>'<h3>'+t+(k?'  <small data-count="'+k+'"></small>':'')+'</h3>'
+const subtitle=(t,k)=>'<h3'+(k?' id="section-'+k+'" tabindex="-1"':'')+'>'+t+(k?'  <small data-count="'+k+'"></small>':'')+'</h3>'
 function field(k,h,multi=false){return '<label>'+subtitle(campos[k][0])+(multi?'<textarea':'<input type="text"')+' placeholder="'+h+'" maxlength="'+campos[k][2]+'" data-field="'+k+'" id="'+k+'" '+(multi?'>'+esc(s[k])+'</textarea>':'value="'+esc(s[k])+'">')+'</label>'}
 function body(){
 switch(step){
 case 1:return field('esencia','Para mí, VAMA representa…',true)+'<small class="muted">Opcional · Puedes volver más tarde. El borrador se guarda en este navegador.</small>'
 case 2:return subtitle('Mis palabras','rasgos')+group('rasgos')
 case 3:return ejes.map((pair,i)=>{let [a,b]=pair.split(' / ');return '<label class="scale"><div>'+a+'<output id="out'+i+'">'+level(s.ejes[i])+'</output>'+b+'</div><input aria-label="'+pair+'" data-axis="'+i+'" type="range" min="0" max="100" step="5" value="'+(s.ejes[i]??50)+'"></label>'}).join('')
-case 4:return group('estilos',(i,v)=>'<span class="collage">'+refs[i].map(pic).join('')+'</span>'+swatch(assoc[i])+label(v),3)+
+case 4:return subtitle('Estilos','estilos')+group('estilos',null,3,featured)+
+ '<details class="moreStyles" '+(s.estilos.some(i=>moreStyles.includes(i))?'open':'')+'><summary>Explorar otros nueve estilos</summary>'+group('estilos',null,3,moreStyles)+'</details>'+
  '<div class="otherStyle">'+field('estiloLibre','Describe lo que imaginas, aunque no aparezca entre las opciones…',true)+'</div>'+
  '<details class="discards"><summary>¿Qué estilos descartarías? <span class="hint">Opcional</span></summary>'+group('descartar')+'</details>'
 case 5:return '<div class="selection"><strong>Tu selección</strong><span id="totals" aria-live="polite"></span></div><div id="picked"></div>'+paletteGrid()+
  '<div class="custom"><label for="color">Añadir un color propio</label><input id="color" type="color" value="'+(s.favorito||'#975976')+'"><button id="removeColor" class="plain">'+(s.favorito?s.favorito+' ×':'')+'</button></div>'+field('evitar','Tonos que prefieres evitar')
-case 6:return group('fuentes',(i,v)=>'<span class="specimen" style="font-family:&quot;'+v+'&quot;"><b>Aa Bb</b>El arte de crear.</span>'+label(v),4)+
- '<div class="logoBlock">'+subtitle('Estilo del logotipo','logos')+'<p>Elige hasta tres ejemplos por su forma o composición. Los nombres son ficticios.</p>'+
- group('logos',(i,v)=>'<span class="logoSample"><span aria-hidden="true" style="--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*50+'%"></span></span>'+label(v))+'</div>'
-case 7:return group('simbolos',(i,v)=>'<span class="symbol">'+icon(i)+'</span>'+label(v),4)+field('otros','¿Hay algún elemento con un significado especial?')+subtitle('Materiales y texturas','materiales')+group('materiales',(i,v)=>pic(mats[i])+label(v))+subtitle('Fotografía','fotos')+group('fotos',(i,v)=>pic(photos[i])+label(v),2)
+case 6:return shortcuts([['fuentes','Tipografías'],['logos','Logotipos']])+subtitle('Tipografías','fuentes')+group('fuentes',(i,v)=>'<span class="specimen" style="font-family:&quot;'+v+'&quot;"><b>Esencia</b>Aa &amp; Bb · 012</span>'+label(v),4,typeOrder)+
+ '<div class="logoBlock">'+subtitle('Estilo del logotipo','logos')+'<p>Elige hasta tres ejemplos por su forma o composición. Los nombres son ficticios.</p>'+group('logos')+'</div>'
+case 7:return shortcuts([['simbolos','Símbolos'],['materiales','Texturas'],['fotos','Fotos']])+
+ subtitle('Símbolos','simbolos')+'<div class="chips noSymbol"><button class="choice chip" data-k="simbolos" data-i="11">Sin símbolos</button></div>'+
+ group('simbolos',null,3,[7,12,14,6,15,1,13,5,9,3,4,0,2,10,8,16,17,18])+
+ field('otros','¿Hay algún elemento con un significado especial?')+
+ subtitle('Materiales y texturas','materiales')+group('materiales')+subtitle('Fotografía','fotos')+group('fotos')
 case 8:return group('marcas',(i,v)=>label(v)+'<span class="desc">'+['Una misma paleta y tipografía para todas.','Una base común, con un color o símbolo propio para cada una.','Cada marca tiene su propio lenguaje visual.'][i]+'</span>',1)
 case 9:return partes.map((v,i)=>'<label class="row"><span>'+v+'</span><select data-part="'+i+'"><option value="">Sin definir</option>'+cambios.map((op,j)=>'<option value="'+j+'" '+(s.cambios[i]===j?'selected':'')+'>'+op+'</option>').join('')+'</select></label>').join('')+'<p class="hint">Estas preferencias orientan la propuesta. Cualquier cambio de alcance se acordará por separado.</p>'
 case 10:return subtitle('Imágenes de inspiración')+'<label class="upload">＋ Añadir imágenes<span class="hint">Hasta 4 imágenes JPG, PNG o WebP · 12 MB por imagen</span><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="uploads">'+fileList()+'</div>'+field('enlaces','Enlaces de Pinterest, Instagram o webs',true)+field('notas','Qué te gusta, qué evitarías o qué nos queda por saber…',true)+subtitle('¿Cuánta libertad creativa nos das?')+group('libertad')
@@ -102,6 +114,12 @@ next.onclick=()=>step===12?printAnswers():step===11?send():render(step+1)
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||busy)return
  const {k,i,go,remove}=b.dataset
+ if(b.dataset.view)return inspect(b.dataset.view,+b.dataset.ref)
+ if(b.dataset.jump){
+  const target=$('section-'+b.dataset.jump)
+  target.focus({preventScroll:true});target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  return
+ }
  if(go)return render(+go)
  if(b.id==='print')return printAnswers()
  if(b.dataset.removeTone!==undefined){s.tonos=s.tonos.filter(i=>i!==Number(b.dataset.removeTone))}
@@ -156,5 +174,3 @@ async function send(){
  lock(false);render(12)
  }catch(e){lock(false);next.textContent='Reintentar envío';$('error').textContent=e.message==='429'?'Espera unos minutos antes de intentarlo de nuevo.':'No se pudo confirmar el envío. Conservamos tus respuestas para que vuelvas a intentarlo. También puedes guardar una copia en PDF.';toast($('error').textContent)}
 }
-
-
