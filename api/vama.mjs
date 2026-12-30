@@ -13,7 +13,6 @@ function valid(k,v){
  if(!Array.isArray(v)||v.length>max)return false
  if(k==='ejes')return v.length===8&&v.every(x=>x===null||(Number.isInteger(x)&&x>=0&&x<=100))
  const index=x=>Number.isInteger(x)&&x>=0&&x<opt.length
- if(k==='cambios')return v.length===6&&v.every(x=>x===null||index(x))
  return new Set(v).size===v.length&&v.every(index)
 }
 async function parse(req){

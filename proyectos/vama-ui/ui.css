@@ -34,7 +34,7 @@ input[type=range]{display:block;accent-color:var(--ink);width:100%;margin:4px 0;
 .row{padding:14px 0;border-bottom:1px solid var(--rule)}.row select{width:49%;padding:11px}.row>span{flex:1}
 .upload{border:1px dashed #777;border-radius:15px;padding:24px;display:grid;text-align:center;cursor:pointer;position:relative;background:#ffffff70}.upload:focus-within{outline:2px solid var(--ink)}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file img{width:55px;height:55px;object-fit:cover;border-radius:7px}.file span{overflow-wrap:anywhere}
 #toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;z-index:4;background:var(--ink);color:white;padding:14px 21px;border-radius:16px;font-size:15px}
-details{border-bottom:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-size:18px}dl{font-size:15px}dt{color:var(--soft);margin-top:12px}dd{white-space:pre-line;margin:4px 0;overflow-wrap:anywhere}.edit{color:var(--ink);text-decoration:underline}.enter{animation:in .32s ease both}
+details{border-bottom:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-size:18px}.enter{animation:in .32s ease both}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:375px){.meta{font-size:11px}.meta b{margin:0}.meta svg{width:12px}.brand{font-size:15px}}
@@ -71,7 +71,8 @@ footer{width:100%;position:fixed;bottom:0;left:0;justify-content:space-between;b
  .grid{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr));gap:10px}.wide{grid-template-columns:1fr}.wide .collage{aspect-ratio:2}.wide .collage .pic{background-size:305% 414%}
  .specimen{font-size:13px;padding:14px 8px 6px}.specimen b{font-size:7vw}.chips .choice{padding:10px 14px;font-size:15px}.chips{gap:7px}.primary{padding:13px 20px;gap:14px;font-size:15px}.row{font-size:15px}#save{display:none}.eyebrow{font-size:10px}#phase{letter-spacing:.12em}.scale>div{font-size:14px}.scale output{font-size:11px}
 }
-@media print{header,footer,#progress,button,#toast{display:none!important}#wizard{width:100%;padding:0}details{break-inside:avoid}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#page>.sendNote{color:var(--soft);font-size:14px;margin:24px 0 0}
+#error:not(:empty){color:#8a3026;margin-top:16px}
 
 @font-face{font-family:'Fraunces';src:url(fraunces.woff2);font-display:swap}
 @font-face{font-family:'Great Vibes';src:url(great-vibes.woff2);font-display:swap}
